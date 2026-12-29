@@ -1,0 +1,112 @@
+{
+  "masks": 928,
+  "positions": 2901056,
+  "max_solver_delta": 1.331068153476167e-07,
+  "max_critical_gap": 0.0,
+  "max_grid_delta": 0.000283911980066609,
+  "verdict_changes": 0,
+  "changed_frontiers": 0,
+  "single_bay_upgrades": 3392,
+  "peak_increased": 807,
+  "pass_to_fail": 21,
+  "biggest_increase": [
+    {
+      "stage": 4,
+      "reference": 0,
+      "mask": 231,
+      "add_bay": 5,
+      "before": 2.678158262042135,
+      "after": 3.354684436509386,
+      "increase": 0.6765261744672513,
+      "pass_to_fail": false
+    }
+  ],
+  "pass_to_fail_example": [
+    {
+      "stage": 4,
+      "reference": 1,
+      "mask": 227,
+      "add_bay": 5,
+      "before": 0.9640432697801332,
+      "after": 1.1191165702485095,
+      "increase": 0.1550733004683763,
+      "pass_to_fail": true
+    }
+  ],
+  "groups": [
+    {
+      "stage": 1,
+      "reference": 0,
+      "choices": [],
+      "refined": []
+    },
+    {
+      "stage": 1,
+      "reference": 1,
+      "choices": [
+        0
+      ],
+      "refined": [
+        0
+      ]
+    },
+    {
+      "stage": 2,
+      "reference": 0,
+      "choices": [],
+      "refined": []
+    },
+    {
+      "stage": 2,
+      "reference": 1,
+      "choices": [
+        0
+      ],
+      "refined": [
+        0
+      ]
+    },
+    {
+      "stage": 3,
+      "reference": 0,
+      "choices": [],
+      "refined": []
+    },
+    {
+      "stage": 3,
+      "reference": 1,
+      "choices": [
+        0,
+        64,
+        65
+      ],
+      "refined": [
+        0,
+        64,
+        65
+      ]
+    },
+    {
+      "stage": 4,
+      "reference": 0,
+      "choices": [],
+      "refined": []
+    },
+    {
+      "stage": 4,
+      "reference": 1,
+      "choices": [
+        26,
+        154,
+        91,
+        189
+      ],
+      "refined": [
+        26,
+        154,
+        91,
+        189
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "FileVersion": 3, "EngineAssociation": "5.9",
+  "Modules": [{"Name":"StationForge","Type":"Runtime","LoadingPhase":"Default"}],
+  "Plugins": [
+    {"Name":"TwinLatch","Enabled":true}, {"Name":"SpanStress","Enabled":true},
+    {"Name":"SpanWalkway","Enabled":true}, {"Name":"PythonScriptPlugin","Enabled":true,"TargetAllowList":["Editor"]}
+  ]
+}

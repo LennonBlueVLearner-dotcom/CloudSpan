@@ -1,0 +1,12 @@
+{
+    "FileVersion": 3,
+    "EngineAssociation": "5.9",
+    "Category": "Games",
+    "Description": "CloudSpan / Bridge inspection, a playable Blueprint-only example.",
+    "Plugins": [
+        { "Name": "TwinLatch", "Enabled": true },
+        { "Name": "SpanStress", "Enabled": true },
+        { "Name": "SpanWalkway", "Enabled": true },
+        { "Name": "EnhancedInput", "Enabled": true }
+    ]
+}

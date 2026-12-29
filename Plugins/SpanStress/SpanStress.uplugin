@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 101,
+    "VersionName": "1.0.1",
+    "FriendlyName": "SpanStress",
+    "Description": "Reusable 3D frame loads, removal forecasts and ordered failure events for gameplay.",
+    "Category": "Gameplay",
+    "EnabledByDefault": false,
+    "CanContainContent": false,
+    "Modules": [
+        {
+            "Name": "SpanStress",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

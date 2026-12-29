@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; img-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>云脊邮路 · UE5 架桥实测</title>
+<style>
+:root{--bg:#f6f4e9;--ink:#123438;--muted:#526863;--soft:#e8efe5;--frame:#cad7ca;--panel:#fffef8;--mint:#76e3bf;--safe:#007d6b;--risk:#bd482b;--gold:#ffbc42;--deep:#0e3034;--mid:#245359;--track:#abbcb6;--wire:#99aba9;--warm:#fcf1dc;--shadow:0 14px 26px -24px #15363466;--radius:18px;--body:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.7 var(--body);color:var(--ink);background:var(--bg);text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
+main,footer,.topbar{width:min(1180px,92%);margin:auto}
+h1,h2,h3,p,figure,dl,dd,ul{margin:0}
+h1,h2,h3{line-height:1.28;letter-spacing:-.02em}
+h1{font-size:clamp(48px,5vw,76px);margin:8px 0 16px;letter-spacing:.02em}
+h2{font-size:clamp(24px,2.15vw,35px)}
+h3{font-size:19px}
+small,.small{font-size:13px}
+a{color:var(--safe);text-underline-offset:4px}
+button,a,select,input{touch-action:manipulation}
+button,select,input{font:inherit;color:inherit}
+button,select{border:1px solid var(--frame);background:var(--panel);border-radius:10px;min-height:42px;padding:8px 15px;line-height:1.35;font-size:14px;font-weight:600}
+button,select,summary,input[type=range]{cursor:pointer}
+button:hover,select:hover{border-color:var(--safe)}
+button[aria-pressed=true],button.primary,.cta{background:var(--deep);border-color:var(--deep);color:var(--panel)}
+:focus-visible{outline:3px solid #e09813;outline-offset:3px}
+hr{border:0;border-top:1px solid var(--frame);margin:0}
+.topbar,.row,.head,.legend,nav,.switches,.pair,.fields{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar,.head,.pair{justify-content:space-between}
+.topbar{min-height:74px;border-bottom:1px solid var(--frame);padding:12px 0}
+.brand{display:inline-flex;gap:13px;align-items:center;font-size:14px;font-weight:800;letter-spacing:.16em;color:var(--ink);text-decoration:none}
+.brand svg{width:40px;height:40px}
+nav{gap:28px}
+nav a{font-size:14px;text-decoration:none;color:var(--ink);font-weight:600}
+nav a:hover{color:var(--safe);text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.25fr);align-items:center;gap:5%;padding:46px 0 40px}
+.kicker{color:var(--safe);font-weight:750;font-size:13px;letter-spacing:.12em}
+.intro{color:#37524f;line-height:1.9;font-size:17px;max-width:25em}
+.cta{display:inline-flex;gap:19px;align-items:center;font-weight:700;font-size:15px;min-height:48px;padding:10px 20px;border-radius:10px;text-decoration:none}
+.cta:hover,button.primary:hover{background:var(--mid)}
+.actions{margin-top:27px;gap:20px}
+.actions>a:last-child{font-size:14px}
+#screen{background:var(--deep);border-radius:var(--radius);color:var(--panel);overflow:hidden;box-shadow:var(--shadow);min-width:0}
+video{display:block;background:var(--deep);width:100%;aspect-ratio:16/9;object-fit:contain}
+#screen .row{padding:10px 13px;gap:7px}
+#screen button{background:transparent;border-color:transparent;color:#e4ede2;min-height:36px;font-size:14px;padding:6px 12px}
+#screen button:hover,#screen button[aria-pressed=true]{background:var(--mid)}
+#screen button[aria-pressed=true]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin:0 8px 2px 0}
+#screen a{color:#cee8df;margin-left:auto;padding-right:4px;font-size:13px}
+#screen button span{font-size:12px;opacity:.84;margin-left:6px;font-weight:400}
+section{padding:44px 0;border-top:1px solid var(--frame)}
+section[id]{scroll-margin-top:12px}
+.head{margin-bottom:23px;gap:14px}
+.title{display:flex;gap:14px;align-items:center}
+.idx{display:inline-grid;place-items:center;min-width:40px;min-height:36px;background:var(--gold);border-radius:10px;font-weight:850;font-size:16px;color:#142f31;letter-spacing:.02em}
+.lead{margin:10px 0 0;color:var(--muted);font-size:15px;max-width:49em}
+.switches{gap:6px}
+.switches button{font-size:14px}
+.surface{background:var(--panel);border:1px solid var(--frame);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+#lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px, .408fr)}
+.plot{padding:22px 24px}
+.stamp{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.legend{gap:18px;color:var(--muted);font-size:13px}
+.legend span,.flag{display:inline-flex;gap:7px;align-items:center}
+.red,.green,.dash{display:inline-block;width:19px;border-top:3px solid var(--risk)}
+.green{border-color:var(--safe)}
+.dash{border-top:2px dashed var(--risk);opacity:.82}
+#chart{display:block;width:100%;touch-action:pan-y;cursor:crosshair;user-select:none}
+svg text{font-family:var(--body);font-size:12.5px;font-variant-numeric:tabular-nums}
+#positionText,table,.number,.entry b,.choice b,.metric{font-variant-numeric:tabular-nums}
+.slider{padding:3px 0}
+#station{width:100%;display:block;margin:6px 0 0;height:32px;accent-color:var(--safe)}
+#positionText{font-weight:700}
+#atLabel{font-weight:500;font-size:14px}
+.sub{font-size:13px;line-height:1.7;color:var(--muted)}
+.tiny button,.controls button{min-height:37px;padding:7px 12px;font-size:13px}
+.controls{margin:10px 0 13px}
+.controls label{display:inline-flex;align-items:center;gap:5px;font-size:13px;margin-left:auto}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--safe)}
+.readouts{padding:25px;background:#eff4e9;border-left:1px solid var(--frame);display:flex;flex-direction:column;gap:17px}
+.entry{display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 8px}
+.entry b{font-size:25px;line-height:1.25}
+.entry .sub{grid-column:1/-1;margin-top:4px}
+.risk{color:var(--risk)}
+.safe{color:var(--safe)}
+.entry .flag{font-weight:700}
+.readouts h3{font-size:18px}
+.note{font-size:14px;line-height:1.85;color:#38514a}
+.price{border-top:1px solid var(--frame);padding-top:14px}
+.inlineLink{font-size:13px;margin-top:auto}
+#design{width:100%;display:block;margin:8px 0}
+.deckKey{font-size:13px;line-height:1.75}
+#detailA{min-height:3.45em}
+.examples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-top:22px}
+.examples a{display:block;overflow:hidden;border-radius:13px;box-shadow:var(--shadow)}
+.examples img,.pic{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.fields{gap:16px 32px;padding:17px 25px;background:var(--soft);border-bottom:1px solid var(--frame)}
+.fields label{display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
+.fields b{margin-left:auto;font-size:15px}
+.fields select{min-width:86px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;line-height:1.55}
+th,td{padding:12px 25px;vertical-align:middle}
+th{color:var(--muted);font-size:13px;font-weight:600}
+td{border-top:1px solid #e2e9df}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+td.bars,th.bars{width:30%}
+.bar{height:9px;display:block;border-radius:3px;background:var(--soft);position:relative}
+.bar::after{content:"";position:absolute;left:var(--line);top:-4px;height:17px;border-left:1px dashed var(--ink)}
+.bar i{display:block;height:100%;background:currentColor;border-radius:3px}
+.remark{padding:16px 25px;border-top:1px solid var(--frame);font-size:14px}
+.callout{margin-top:14px}
+.two{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)}
+.explain{padding:26px;align-self:center}
+#actionShot{background:var(--deep);display:grid;align-items:center}
+#foot{width:100%;display:block}
+#traceHead{margin:0 0 12px;font-weight:700;font-size:20px}
+details{border-bottom:1px solid var(--frame);padding:17px 0}
+summary{font-weight:650}
+details[open] summary{margin-bottom:16px}
+details a{display:inline-block}
+.verify{padding-bottom:30px}
+.verify details table{margin-top:10px}
+.verify th,.verify td{padding:10px 12px}
+#checkList{display:flex;gap:12px 25px;flex-wrap:wrap;list-style:none;padding:0}
+#files{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:14px;margin-top:15px}
+footer{padding:4px 0 36px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+.stationLayout{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:center}
+.stationLayout .explain{padding:clamp(18px,2.1vw,29px);min-width:0}
+.stationLayout .inlineLink{margin-top:16px;gap:9px 19px}
+.stationGauges{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--frame);margin:17px 0;padding:15px 0}
+.stationGauges>div{display:grid;gap:3px;font-size:14px}
+.stationGauges>div+div{border-left:1px solid var(--frame);padding-left:clamp(12px,2vw,26px)}
+.stationGauges b{font-size:clamp(23px,2.35vw,32px);line-height:1.25;font-weight:650;color:var(--safe);font-variant-numeric:tabular-nums}
+.stationGauges b.hazard{color:var(--risk)}
+.stationGauges span:last-child{font-size:13px;color:var(--muted)}
+#stationReason{min-height:5.55em}
+@media (max-width:1050px){.stationLayout{grid-template-columns:minmax(0,1.21fr) minmax(0,1fr)}}
+@media (max-width:890px){.stationLayout{grid-template-columns:minmax(0,1fr)}#stationReason{min-height:0}}
+@media (max-width:500px){#steps{display:grid;grid-template-columns:.8fr repeat(3,1fr);width:100%}#steps button{padding:8px 4px;font-size:13px}.stationGauges>div{font-size:13px}.stationLayout .explain{padding:15px}#stationTitle{font-size:17px}}
+@media (min-width:1000px){.readouts{justify-content:space-between}}
+@media (max-width:1050px){
+ .hero{grid-template-columns:.8fr 1.2fr;gap:3%}.intro{font-size:15px}.actions{gap:15px}
+ .plot{padding:20px}.readouts{padding:22px}#lab{grid-template-columns:minmax(0,1fr) 296px}
+ .fields{gap:12px 19px}.fields b{margin-left:0}.explain{padding:20px}
+}
+@media (max-width:890px){
+ .hero{grid-template-columns:1fr;padding:31px 0;gap:24px}.intro{max-width:none}h1{font-size:52px;margin:6px 0 12px}
+ .actions{margin-top:16px}.topbar{min-height:60px}nav{gap:16px}.brand{font-size:12px}
+ #lab,.two{grid-template-columns:minmax(0,1fr)}.readouts{border-left:0;border-top:1px solid var(--frame);display:grid;grid-template-columns:1fr 1fr;gap:15px 22px}
+ .readouts h3,.readouts hr,.price,.readouts .inlineLink{grid-column:1/-1}
+ .price{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3px 20px}.price .pair{grid-column:1/-1}
+ th,td{padding:12px 15px}section{padding:32px 0}.examples{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:610px){
+ main,footer,.topbar{width:93%}.topbar{justify-content:center;gap:10px}.brand svg{width:33px;height:33px}.brand{gap:9px;margin-right:auto}
+ nav{gap:11px}nav a{font-size:12px}nav a:first-child{display:none}
+ h1{font-size:43px}.intro{font-size:15px}.cta{font-size:14px;min-height:44px}.hero{padding:25px 0}.title{gap:10px}
+ #screen .row{gap:4px;padding:8px}#screen button{font-size:13px;padding:6px 8px}#screen button span{display:none}
+ #screen a{font-size:12px}.lead{font-size:14px}.head{margin-bottom:16px}
+ #passes{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+ button,select{min-height:44px;padding:8px 12px}
+ .legend{gap:12px;font-size:12px}.plot{padding:14px}.pair{gap:7px}.controls{gap:7px}.controls button{min-height:40px}
+ .controls label{margin:0;min-height:38px}#atLabel{font-size:13px}
+ .readouts{padding:17px;grid-template-columns:1fr}.price{display:block}.entry b{font-size:23px}
+ .examples{gap:13px 9px}.examples a{border-radius:8px}figcaption{margin-top:5px;font-size:12px}
+ .fields{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .fields label{display:grid;gap:4px;font-size:13px}.fields b{align-self:end;line-height:44px;font-size:14px}
+ .bars{display:none}th,td,.verify th,.verify td{padding:10px 8px;font-size:12px}th{font-size:12px}.remark,.explain{padding:15px}
+ .verify table{font-size:12px}.verify th,.verify td{padding:9px 5px}#pickRun{gap:5px}#pickRun button{font-size:13px;padding:8px 10px}
+ #traceHead{font-size:18px}.inlineLink{font-size:13px}
+}
+@media(max-width:395px){.brand span{font-size:0}.brand span::after{font-size:11px;content:"CLOUDSPAN"} .switches button{padding:8px 11px}h2{font-size:22px}.plot{padding:11px}#screen button[aria-pressed=true]::before{display:none}.entry b{font-size:21px}.legend{gap:7px}.red,.green,.dash{width:13px}th,td{padding:10px 5px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.examples img{transition:transform .2s}.examples img:hover{transform:scale(1.035)}}
+@media print{body{background:#fff}main,footer{width:100%}.hero{grid-template-columns:1fr}.hero video,nav,.actions,#screen,.controls,.slider input{display:none}section{break-inside:avoid}.surface{box-shadow:none}.examples{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="云脊邮路，返回开头">
+    <svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="25" fill="#ffbc42"/><path d="M5 31 20 13 36 31Z" fill="#17393b"/><path d="M18 31 33 16 45 31Z" fill="#017a6b"/><path d="M14 20 20 13 26 20 20 18Z" fill="#fffef8"/><path d="M10 36H40" stroke="#17393b" stroke-width="3.5" stroke-linecap="round"/></svg>
+    <span>CLOUDSPAN &nbsp; / &nbsp; UE 5.9</span>
+  </a>
+  <nav aria-label="内容"><a href="#routes">试车</a><a href="#tuning">材料实验</a><a href="#runner">试跑</a><a href="#inspection">验桥</a><a href="#verify">验证</a></nav>
+</header>
+<main id="home">
+  <div class="hero">
+    <div>
+      <div class="kicker">运行时建造 &nbsp; / &nbsp; 结构与玩法</div>
+      <h1>云脊邮路</h1>
+      <p class="intro">一辆 2.1 吨的邮车，一座经不起试车的木桥。花 6 点预算，在两端各架一根斜撑，把邮件送到对岸。</p>
+      <div class="row actions"><a href="#routes" class="cta">拖动邮车看受力 <span aria-hidden="true">↓</span></a><a href="../Docs/玩法说明.txt">键鼠操作说明</a></div>
+    </div>
+    <div id="screen">
+      <video id="film" controls preload="metadata" playsinline poster="Screens/09-Van.png" aria-label="四关架桥实机演示。视频含环境音和音效，无旁白。"></video>
+      <div class="row" id="movies">
+        <button type="button" aria-pressed="true" data-film="0">修桥送信 <span>26 秒</span></button>
+        <button type="button" aria-pressed="false" data-film="1">栈桥试跑 <span>14 秒</span></button>
+        <a href="CloudSpan.mp4" id="openFilm">单独打开 ↗</a>
+      </div>
+    </div>
+  </div>
+  <noscript>交互图需要浏览器开启 JavaScript。可以直接查看 <a href="Data/Crossings.csv">过车记录</a> 和 <a href="Walkway.mp4">试跑演示</a>。</noscript>
+  <section id="routes">
+    <div class="head">
+      <div>
+        <div class="title"><span class="idx">01</span><h2>邮车开到哪里，桥会断？</h2></div>
+        <p class="lead">拖动滑块或点按曲线。车轴相距 2 米，前后轴分担 42% 和 58% 的重量。</p>
+      </div>
+      <div class="switches" id="passes" role="group" aria-label="邮路关卡"></div>
+    </div>
+    <div class="surface" id="lab">
+      <div class="plot">
+        <div class="pair">
+          <div class="stamp" id="mapStats"></div>
+          <div class="legend"><span><i class="red"></i>纯木桥</span><span><i class="green"></i>参考桥</span><span id="dashKey"><i class="dash"></i>假设未断</span></div>
+        </div>
+        <svg id="chart" role="img" aria-label="两种桥梁的最大构件负荷比随车位的变化"></svg>
+        <div class="slider">
+          <div class="pair"><label for="station" id="atLabel">邮车中心距左桥台</label><output id="positionText" for="station"></output></div>
+          <input id="station" type="range" min="0" max="246" value="63" step="1">
+        </div>
+        <div class="row controls">
+          <button type="button" class="primary" id="first">木桥首次超载</button>
+          <button type="button" id="peak">参考桥峰值</button>
+          <label><input type="checkbox" id="intact" checked>显示断裂后的假设曲线</label>
+        </div>
+        <p class="sub" id="explainRoute"></p>
+      </div>
+      <aside class="readouts">
+        <h3 id="current">这个车位的最高负荷</h3>
+        <div class="entry">
+          <div class="flag"><i class="red"></i>纯木桥</div><b id="bareValue" class="risk"></b>
+          <p class="sub" id="bareNote"></p>
+        </div>
+        <div class="entry">
+          <div class="flag"><i class="green"></i>参考桥</div><b id="goodValue" class="safe"></b>
+          <p class="sub" id="goodNote"></p>
+        </div>
+        <div class="price">
+          <div class="pair"><strong>参考搭法</strong><span class="stamp" id="cost"></span></div>
+          <svg id="design" role="img" aria-label="参考桥侧视投影，圆点标出当前最吃力的构件"></svg>
+          <p class="deckKey" id="bill"></p>
+        </div>
+        <div class="inlineLink row"><a href="Data/Route1.csv" id="csvLink">本关逐点数据</a><span>·</span><a href="Data/Designs.csv">构件与额定利用率</a></div>
+      </aside>
+    </div>
+    <div class="examples">
+      <figure><a href="Screens/03-Snap.png"><img src="Screens/03-Snap.png" loading="lazy" width="1920" height="1080" alt="偏心支撑同时扣住上下两个接口的预览"></a><figcaption>双端吸附与费用预览</figcaption></figure>
+      <figure><a href="Screens/04-Failure.png"><img src="Screens/04-Failure.png" loading="lazy" width="1920" height="1080" alt="试车超载，木桥断开"></a><figcaption>首根桥梁构件失效</figcaption></figure>
+      <figure><a href="Screens/05-After.png"><img src="Screens/05-After.png" loading="lazy" width="1920" height="1080" alt="加装两根斜撑后的桥面受力"></a><figcaption>两根斜撑改变受力分布</figcaption></figure>
+      <figure><a href="Screens/15-Cascade.png"><img src="Screens/15-Cascade.png" loading="lazy" width="1920" height="1080" alt="拆除前高亮会连带失效的三件构件"></a><figcaption>拆一件前预见另三件掉落</figcaption></figure>
+    </div>
+  </section>
+  <section id="tuning">
+    <div class="head">
+      <div>
+        <div class="title"><span class="idx">02</span><h2>钢桥面铺在哪里最划算？</h2></div>
+        <p class="lead">比较六种铺法。改变侧风、下排接点的横向偏移量，或让底梁两端接上桥台。每组结果都来自 UE 中的独立试算。</p>
+      </div>
+      <div class="switches" id="windStages" role="group" aria-label="材料试验关卡">
+        <button type="button" data-level="3" aria-pressed="false">03 侧风岭</button><button type="button" data-level="4" aria-pressed="true">04 日落隘口</button>
+      </div>
+    </div>
+    <div class="surface">
+      <div class="fields">
+        <label>侧风倍率<select id="wind"><option value="1">100%</option><option value=".75">75%</option><option value=".5">50%</option><option value=".35">35%</option><option value="0">0%</option></select></label>
+        <label>横向偏移倍率<select id="lateral"><option value="1">100%</option><option value=".7">70%</option><option value=".4">40%</option><option value="0">0%</option></select></label>
+        <label>底梁两端<select id="ends"><option value="1">接上桥台</option><option value="0">断开连接</option></select></label>
+        <b id="allowance"></b>
+      </div>
+      <div class="tablewrap"><table aria-label="六种钢桥面布置的预算与受力"><thead><tr><th>钢桥面位置</th><th>花费</th><th class="bars">完好结构峰值 · 虚线为 100%</th><th>峰值</th><th>判定</th></tr></thead><tbody id="choices"></tbody></table></div>
+      <p class="remark" id="winner" aria-live="polite"></p>
+    </div>
+    <p class="sub callout" id="tuneIntro"></p>
+  </section>
+  <section id="runner">
+    <div class="head">
+      <div>
+        <div class="title"><span class="idx">03</span><h2>角色跳起来，桥还承受他的重量吗？</h2></div>
+        <p class="lead">同一个 100 kg 邮差。桥面只计入真正站在它上面的角色，离地后只剩桥梁自重。</p>
+      </div>
+      <div id="pickRun" role="group" aria-label="角色过桥方式" class="switches">
+        <button type="button" data-run="run" aria-pressed="false">危桥直跑</button>
+        <button type="button" data-run="assist" aria-pressed="true">危桥跳跃</button>
+        <button type="button" data-run="braced" aria-pressed="false">加固桥直跑</button>
+      </div>
+    </div>
+    <div class="surface two">
+      <a id="actionShot" href="Screens/20-Leap.png"><img class="pic" id="runnerPic" src="Screens/20-Leap.png" loading="lazy" width="1920" height="1080" alt="邮差跳过危险区"></a>
+      <div class="explain">
+        <h3 id="traceHead" aria-live="polite"></h3>
+        <div class="pair"><span class="sub">桥梁最高负荷比</span><span class="sub">每秒记录 60 次</span></div>
+        <svg id="foot" role="img" aria-label="直到跑完或断裂时的负荷变化"></svg>
+        <p id="detailA" class="note"></p>
+        <div class="row inlineLink"><a href="Data/Trail.csv">逐帧接触与载荷</a><span>·</span><a href="Data/CharacterRates.csv">7 档步长</a><span>·</span><a id="watchRun" href="#screen">看试跑实录 ↑</a></div>
+      </div>
+    </div>
+    <p class="sub callout">F2 挑战用一座独立的 16 米桥。危桥实例的抗弯额定值设为 14.8 kN·m，留出跨中的落脚区。直接拖入关卡的 BP_FrailBridge 默认为 13.7 kN·m。</p>
+  </section>
+  <section id="inspection">
+    <div class="head">
+      <div>
+        <div class="title"><span class="idx">04</span><h2>超载断桥后，卸货能让桥恢复吗？</h2></div>
+        <p class="lead">验桥站的两座桥各有 4 段。试载车停在岸上，跨中各放一个 100 kg 的箱子。</p>
+      </div>
+      <div class="switches" id="steps" role="group" aria-label="选择验桥站实录时刻">
+        <button type="button" data-step="0" aria-pressed="false">空桥</button>
+        <button type="button" data-step="1" aria-pressed="true">T 加货</button>
+        <button type="button" data-step="2" aria-pressed="false">Y 卸货</button>
+        <button type="button" data-step="3" aria-pressed="false">R 修复</button>
+      </div>
+    </div>
+    <div class="surface stationLayout">
+      <a id="stationView" href="Screens/Station-Cargo.png"><img class="pic" id="stationPic" src="Screens/Station-Cargo.png" loading="lazy" width="1600" height="900" alt="两座桥同时加载，危桥断裂，加固桥完好"></a>
+      <div class="explain">
+        <div aria-live="polite" aria-atomic="true">
+          <div class="pair"><h3 id="stationTitle"></h3><span class="sub" id="stationTime"></span></div>
+          <div class="stationGauges">
+            <div><span>近处 A · 加固桥</span><b id="ratioA"></b><span id="deckA"></span></div>
+            <div><span>远处 B · 危桥</span><b id="ratioB"></b><span id="deckB"></span></div>
+          </div>
+          <p class="note" id="stationReason"></p>
+        </div>
+        <div class="row inlineLink"><a href="Data/StationCooked.json">运行记录</a><a href="Data/StationSource.json">源码复测</a><a href="Data/StationDrive.csv">驾驶实测</a></div>
+      </div>
+    </div>
+    <p class="sub callout">画面来自蓝图工程打包后的 Win64 程序。界面保留一位小数，旁边列出程序返回的数值。断桥后保留首次超载读数，卸货不会恢复已移除的碰撞。</p>
+  </section>
+  <section class="verify" id="verify">
+    <div class="head"><div>
+      <div class="title"><span class="idx">05</span><h2>实测记录与适用边界</h2></div>
+      <p class="lead" id="hardware"></p>
+    </div></div>
+    <p class="note" id="evidence"></p>
+    <details open>
+      <summary>游戏线程上的单次计算</summary>
+      <p class="sub">Win64 Development，NullRHI。计时前预热 32 次。屏幕选点使用已投影候选点，未计入世界查询。完整扫描包括重新组装和分解，第 4 关共 18 个接点、31 件构件。</p>
+      <div class="tablewrap"><table><thead><tr><th>计算范围</th><th>次数</th><th>中位数</th><th>第 95 百分位</th></tr></thead><tbody id="cpuTimes"></tbody></table></div>
+      <a href="Data/Benchmark.csv" class="inlineLink">打开 15 组基准测试</a>
+    </details>
+    <details>
+      <summary>整帧间隔与样本</summary>
+      <p class="sub" id="frameIntro"></p>
+      <div class="tablewrap"><table><thead><tr><th>场景</th><th>中位数</th><th>P95</th><th>P99</th><th>最长</th></tr></thead><tbody id="frameTimes"></tbody></table></div>
+      <div class="row inlineLink"><a href="Data/Frames.csv">帧间隔统计</a><a href="Data/FrameSamples.csv">1,200 帧原始数据</a></div>
+    </details>
+    <details>
+      <summary>把车位间距从 10 厘米缩到 1 厘米</summary>
+      <p class="sub" id="refineNote"></p>
+      <div class="tablewrap"><table><thead><tr><th>关卡</th><th>全木首断提前</th><th>参考桥 10 cm</th><th>参考桥 1 cm</th></tr></thead><tbody id="fineTable"></tbody></table></div>
+      <p class="note">表内数值来自独立复算。两种间距使用相同的梁架规则。参考桥仍能全部送达。更细的采样只用于测量离散误差，游戏中预览和试车始终共用 10 cm 车位。</p>
+      <div class="row inlineLink"><a href="Data/SolverReview.json">复算记录</a><a href="Data/FineVariants.csv">480 组逐项对照</a></div>
+    </details>
+    <details>
+      <summary>把插件装进空白蓝图工程</summary>
+      <p class="sub" id="hostNote"></p>
+      <div class="tablewrap"><table><thead><tr><th>示例</th><th>编辑器自重</th><th>独立程序自重</th><th>编辑器跨中加 100 kg</th></tr></thead><tbody id="hostTable"></tbody></table></div>
+      <div class="row inlineLink"><a href="Data/PluginCheck.json">编辑器检查</a><a href="Data/CookedHost.json">Win64 启动记录</a></div>
+    </details>
+    <details>
+      <summary>自动化检查与数据下载</summary>
+      <ul id="checkList"></ul>
+      <div id="files">
+        <a href="Data/Summary.json">实验汇总</a><a href="Data/Crossings.csv">32 次试车</a><a href="Data/Joints.csv">空间接点</a>
+        <a href="Data/Station.csv">验桥站 823 帧</a><a href="Data/LiveRates.csv">试跑 75 至 240 Hz</a>
+        <a href="Data/CollisionTrace.csv">真实胶囊体与落桥</a><a href="Data/Sensitivity3.csv">侧风岭 240 组</a><a href="Data/Sensitivity4.csv">日落隘口 240 组</a>
+      </div>
+    </details>
+    <details>
+      <summary>怎样读这些数字</summary>
+      <p class="note">负荷比是单根构件上轴力、剪切、扭转和弯曲等分项相对游戏限值的最大值。全桥取最危险的构件，大于 100% 才触发超载。完整车程预览会保留假设所有构件仍然完好的响应，实车在首次超载后立即结算失效。纯木桥对照组补齐了所有桥面，并移除全部支撑。第二至四关实际开局还有缺口。</p>
+      <p class="note callout">模型限于游戏中的小变形线性静力和固定支座。不计算疲劳、屈曲、轮胎或脚步冲击。大规模建筑应分组处理并复用分解。本地单机演示未实现联机同步，不能用于现实中的结构安全判断。</p>
+    </details>
+  </section>
+</main>
+<footer class="pair"><span>云脊邮路 &nbsp; / &nbsp; 全部画面由本地 UE 5.9 试玩程序生成</span><a href="#home">返回顶部 ↑</a></footer>
+<script>
+"use strict";
+const data = /*REPORT_DATA*/;
+const $=id=>document.getElementById(id);
+const msg=(id,v)=>{$(id).textContent=v};
+const pc=(z,n=2)=>(100*z).toFixed(n)+'%';
+const paint=(id,ch,val)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[ch])===String(val)));
+const tone={ink:'#123438',risk:'#bd482b',safe:'#007d6b',soft:'#e4ece1',muted:'#526863',track:'#b5c5bc',gold:'#ffbc42',paper:'#fffef8'};
+const stepM=k=>(k/100).toFixed(1)+' m';
+const screen=$('film');
+function selectFilm(n){
+  const trail=Boolean(n);
+  const path=(trail?'Walkway':'CloudSpan')+'.mp4';
+  screen.pause();
+  screen.poster='Screens/'+(trail?'20-Leap':'09-Van')+'.png';
+  screen.setAttribute('aria-label',(trail?'危桥直跑、两次跳跃与加固桥对照':'四关架桥实机演示')+'。环境音与音效，无旁白。');
+  if(data.session.media){screen.src=path;screen.load()}
+  paint('movies','film',n);
+  $('openFilm').href=path;
+}
+$('movies').querySelectorAll('button').forEach(b=>b.onclick=()=>selectFilm(+b.dataset.film));
+$('watchRun').onclick=()=>selectFilm(1);
+if(!data.session.media){
+  $('movies').hidden=true;$('watchRun').hidden=true;screen.controls=false;
+}
+selectFilm(0);
+
+// Native vector graphics keep the review usable from a local folder without a server or npm packages.
+const ns='http://www.w3.org/2000/svg';
+function svg(parent,kind,attrs,txt){
+  const el=document.createElementNS(ns,kind);
+  for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+  if(txt!=null) el.textContent=txt;
+  parent.append(el);return el;
+}
+function initPlot(node,h){
+  const w=Math.max(100,Math.floor(node.getBoundingClientRect().width));
+  node.replaceChildren();node.setAttribute('height',h);node.setAttribute('viewBox',[0,0,w,h].join(' '));
+  return w;
+}
+function line(s,x1,y1,x2,y2,col,weight=1,dash=''){
+  return svg(s,'line',{x1,y1,x2,y2,stroke:col,'stroke-width':weight,'stroke-dasharray':dash});
+}
+function dot(s,cx,cy,r,fill){
+  return svg(s,'circle',{cx,cy,r,fill});
+}
+function label(s,x,y,words,anchor='start',fill=tone.muted){
+  return svg(s,'text',{x,y,'text-anchor':anchor,fill},words);
+}
+function curve(s,points,col,width=2.6,dash=''){
+  return svg(s,'polyline',{points:points.map(p=>p.map(x=>x.toFixed(2)).join(',')).join(' '),fill:'none',stroke:col,
+    'stroke-linecap':'round','stroke-linejoin':'round','stroke-width':width,'stroke-dasharray':dash});
+}
+function coords(node,attr){
+  for(const [k,v] of Object.entries(attr))node.setAttribute(k,v);
+}
+function beamName(n){
+  const a=Math.floor(n/100),b=n%100;
+  if(b<20)return '第 '+(a+1)+' 段桥面';
+  return '支撑 '+a+'–'+b;
+}
+let active=0,route,geometry,variant=4,method='assist';
+const knob=$('station'),plot=$('chart');
+function drawDesign(){
+  const s=$('design'),h=114,w=initPlot(s,h);
+  const pos=new Map(),items=new Map();
+  for(const [id,x,y,z] of route.nodes){
+    const absX=(w-19)*(.5+x/(route.span*100))+9.5;
+    pos.set(id,[absX,30-z*.118+y*.026]);
+  }
+  const used=new Set();
+  for(const [id,a,b,kind] of [...route.members].sort((m,n)=>Number(m[3]!=='brace')-Number(n[3]!=='brace'))){
+    used.add(a);used.add(b);
+    const [x1,y1]=pos.get(a),[x2,y2]=pos.get(b);
+    const col=kind==='brace'?'#307f78':kind==='timber'?'#b57432':'#3a566b';
+    line(s,x1,y1,x2,y2,col,kind==='brace'?4:9);
+    if(kind==='steel')line(s,x1,y1,x2,y2,'#f0b655',2,'4 5');
+    items.set(id,[(x1+x2)*.5,(y1+y2)*.5]);
+  }
+  for(const [id,,,,fixed] of route.nodes){
+    if(!used.has(id))continue;
+    const [x,y]=pos.get(id);
+    if(fixed){
+      svg(s,'rect',{x:x-6,y:y-7,width:12,height:14,fill:tone.ink,rx:3});
+      dot(s,x,y,3.5,tone.gold);
+    }else{dot(s,x,y,4.3,tone.ink);dot(s,x,y,2.6,tone.paper)}
+  }
+  const pin=svg(s,'g',{});
+  svg(pin,'path',{d:'M-5 -8L0 -2L5 -8Z',fill:tone.ink});
+  dot(pin,0,0,6.3,tone.ink);dot(pin,0,0,4.4,tone.gold);
+  return {items,pin};
+}
+function drawChart(){
+  const slim=plot.clientWidth<490, H=slim?247:292, W=initPlot(plot,H);
+  const left=47,right=W-16,top=52,bottom=H-31,len=route.rows.length-1;
+  const x=i=>left+i*(right-left)/len;
+  const fullest=$('intact').checked;
+  $('dashKey').hidden=!fullest;
+  const peak=Math.max(...route.rows.map(r=>r[0]));
+  const limit=fullest?Math.max(1.5,Math.ceil((peak+.06)*2)*.5):1.5;
+  const y=v=>bottom-(bottom-top)*v/limit;
+  const leftBank=43,rightBank=len-43;
+  // X origin is the first of the actual 10 cm stations, 4.3 m before the abutment.
+  svg(plot,'rect',{x:left,y:top,width:right-left,height:y(1)-top,fill:'#fdf0e5',rx:3});
+  const inc=limit>4?1:.5;
+  for(let v=0;v<=limit+.001;v+=inc){
+    if(limit-v<.3 && Math.abs(limit-v)>.01)continue;
+    const limitLine=v===1;
+    line(plot,left,y(v),right,y(v),limitLine?tone.risk:v?tone.soft:tone.track,1,limitLine?'5 4':'');
+    label(plot,left-6,y(v)+4,Math.round(v*100)+'%','end',limitLine?tone.risk:tone.muted);
+  }
+  const pitch=slim?2:1;
+  for(let k=0;k<=route.span/4;k++){
+    if(k%(pitch===1?1:(route.span>=24?3:2))!==0 && k!==route.span/4) continue;
+    if(slim && k!==route.span/4 && route.span/4-k<1.65)continue;
+    const a=x(leftBank+40*k);
+    line(plot,a,bottom,a,bottom+5,tone.track);
+    label(plot,a,bottom+20,k*4+' m','middle');
+  }
+  line(plot,left,top-9,right,top-9,'#c3cfc0',4);
+  line(plot,x(leftBank),top-9,x(rightBank),top-9,tone.safe,5);
+  for(const edge of [leftBank,rightBank]){
+    line(plot,x(edge),top-8,x(edge),bottom,tone.track,1,'2 5');
+    dot(plot,x(edge),top-9,4,tone.ink);
+  }
+  const path=(k,a,b)=>route.rows.slice(a,b+1).map((r,i)=>[x(i+a),y(r[k])]);
+  if(fullest){
+    const ghost=curve(plot,path(0,route.first,len),tone.risk,2.1,'5 5');ghost.setAttribute('opacity',.76);
+  }
+  curve(plot,path(1,0,len),tone.safe,2.8);
+  if(route.first>0) curve(plot,path(0,0,route.first),tone.risk,2.8);
+  const failX=x(route.first),failY=y(route.rows[route.first][0]);
+  dot(plot,failX,failY,4.2,tone.risk);
+  const textY=failY-17;
+  if(textY>top+6 && (failX-left>39 || (active===3 && !slim))){
+    const cx=failX>left+39?failX-6:failX+4;
+    const tx=failX>left+39?'end':'start';
+    label(plot,cx,textY,route.first?'首断':'自重超载',tx,tone.risk);
+  }
+  const marker=line(plot,left,top-7,left,bottom,tone.ink,1.2,'3 3');
+  const barePt=dot(plot,left,0,5.5,tone.risk),refPt=dot(plot,left,0,5.2,tone.safe);
+  const van=svg(plot,'g',{});
+  svg(van,'path',{fill:tone.gold,stroke:tone.ink,'stroke-width':1.8,'stroke-linejoin':'round',
+    d:'M-20 -23 H4 V-19 H13 L20 -10 V-4 H-20 Z'});
+  svg(van,'path',{d:'M7 -16 H12 L16 -10 H7Z',fill:tone.ink});
+  svg(van,'path',{d:'M-16 -19H0V-9H-16Z',fill:tone.paper});
+  svg(van,'path',{d:'M-16 -19L-8 -13L0 -19',fill:'none',stroke:tone.risk,'stroke-width':1.5});
+  for(let a of [-11,11]){dot(van,a,-4,4.5,tone.ink);dot(van,a,-4,1.9,tone.paper)}
+  geometry={W,x,y,left,right,marker,refPt,barePt,van,fullest,design:drawDesign()};
+  showStation();
+}
+function showStation(){
+  const k=+knob.value, [b,g,bi,gi]=route.rows[k], failed=k>=route.first, later=k>route.first;
+  const distance=route.x0+10*k+route.span*50;
+  const {x,y,marker,refPt,barePt,van,fullest,design}=geometry;
+  const m=distance<0?'桥前 '+stepM(-distance):distance>route.span*100?'过桥 '+stepM(distance-route.span*100):stepM(distance);
+  msg('positionText',m);
+  knob.setAttribute('aria-valuetext',m+'，参考桥负荷 '+pc(g));
+  coords(marker,{x1:x(k),x2:x(k)});
+  coords(refPt,{cx:x(k),cy:y(g)});
+  coords(barePt,{cx:x(k),cy:y(b),opacity:later?(fullest ? .58 : 0):1});
+  coords(van,{transform:'translate('+x(k)+' 43)'});
+  if(!design.items.has(gi))throw Error('Missing reference member '+gi);
+  coords(design.pin,{transform:'translate('+design.items.get(gi).join(' ')+')'});
+  msg('bareValue',later?'已断裂':pc(b));
+  msg('bareNote',later?(fullest?'若保持完好，此处为 '+pc(b):'断裂后实车停止，未再加载'):
+    failed?(route.first?'首次超载 · ':'空桥自重超限 · ')+beamName(bi):beamName(bi)+' 最吃力');
+  msg('goodValue',pc(g));
+  msg('goodNote',beamName(gi)+' · 全程峰值 '+pc(route.rows[route.peak][1]));
+}
+function choose(level){
+  active=level;route=data.routes[level];knob.max=route.rows.length-1;knob.value=route.first;
+  paint('passes','level',level);
+  msg('mapStats',route.span+' m  ·  '+(route.kg/1000).toFixed(1)+' 吨  ·  横向力 '+pc(route.wind,0));
+  msg('cost',route.cost+' / '+route.budget+' 点');
+  const tally=t=>route.members.filter(p=>p[3]===t).length;
+  msg('bill','木桥面 '+tally('timber')+' 段'+(tally('steel')?'，钢桥面 '+tally('steel')+' 段':'')+'，支撑 '+tally('brace')+' 件。黄圆点标出此时最吃力的构件。');
+  const when=route.first===0?'仅靠自重就已超载，邮车仍在岸上':route.first===43?'邮车中心到达左桥台时超载':
+      route.first<43?'邮车中心还差 '+stepM(430-route.first*10)+' 到左桥台，前轴上桥即超载':'邮车中心驶入 '+stepM(route.first*10-430)+' 后超载';
+  msg('explainRoute','纯木桥花费 '+route.timber+' 点。'+when+'，失去 '+route.lost+' 件构件。最大构件负荷比超过 100% 时判定失效。每 10 cm 取一个车位，桥外仍计自重。');
+  $('csvLink').href='Data/Route'+(level+1)+'.csv';
+  drawChart();
+}
+data.routes.forEach((r,i)=>{
+  const b=document.createElement('button');
+  b.type='button';b.textContent='0'+(i+1)+'  '+r.name;b.dataset.level=i;b.onclick=()=>choose(i);
+  $('passes').append(b);
+});
+knob.oninput=showStation;
+$('intact').onchange=drawChart;
+$('first').onclick=()=>{knob.value=route.first;showStation()};
+$('peak').onclick=()=>{knob.value=route.peak;showStation()};
+function pointAt(e){
+  const box=plot.getBoundingClientRect();
+  const pixel=(e.clientX-box.left)*geometry.W/box.width;
+  const t=(pixel-geometry.left)/(geometry.right-geometry.left);
+  knob.value=Math.round(Math.max(0,Math.min(1,t))*(route.rows.length-1));
+  showStation();
+}
+plot.onpointerdown=e=>{if(!e.isPrimary)return;plot.setPointerCapture(e.pointerId);pointAt(e)};
+plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))pointAt(e)};
+choose(0);
+const steel=['全木桥面','两端各一段','两端各两段','中部两段','除首尾外全铺','全部铺钢'];
+function tune(){
+  const wind=+$('wind').value,side=+$('lateral').value,lower=+$('ends').value,r=data.routes[variant-1];
+  paint('windStages','level',variant);
+  const set=data.tuning[variant].filter(row=>row[0]===wind && row[1]===side && row[2]===lower);
+  if(set.length!==6)throw Error('Expected six measured configurations.');
+  const max=Math.max(1.25,Math.ceil(Math.max(...set.map(d=>d[4]))*4)/4);
+  msg('allowance','预算 '+r.budget+' 点');
+  $('choices').replaceChildren();
+  for(const [,,,i,peak,critical,cost] of set){
+    const over=cost>r.budget, fail=peak>1;
+    const tr=$('choices').insertRow();
+    tr.insertCell().textContent=steel[i];
+    tr.insertCell().textContent=cost+' 点';
+    const graph=tr.insertCell();graph.className='bars';
+    const axis=document.createElement('span'),bar=document.createElement('i');
+    axis.className='bar '+(fail?'risk':'safe');axis.style.setProperty('--line',100/max+'%');
+    bar.style.width=pc(peak/max);axis.append(bar);graph.append(axis);
+    const peakCell=tr.insertCell();peakCell.textContent=pc(peak);
+    if(fail)peakCell.className='risk';
+    const result=tr.insertCell();
+    result.textContent=fail?(over?'超载超支':'超载'):over?'超支':'可通车';
+    if(!over && !fail){result.className='safe';result.style.fontWeight='700'}
+  }
+  const allowed=set.filter(row=>row[4]<=1 && row[6]<=r.budget).sort((a,b)=>a[6]-b[6]||a[4]-b[4]);
+  if(allowed.length){
+    const best=allowed[0];
+    msg('winner','这六种铺法中，'+allowed.length+' 种能在预算内通车。最省的是「'+steel[best[3]]+'」，花费 '+best[6]+' 点，峰值 '+pc(best[4])+'，最吃力的是'+beamName(best[5])+'。');
+  }else{
+    msg('winner','这六种铺法都无法同时满足承载和预算要求。'+(lower?'可降低侧风或调整下排横向偏移后再比较。':'先将底梁两端接上桥台再比较。'));
+  }
+  msg('tuneIntro','当前横向力为车轴竖向荷载的 '+pc(r.wind*wind,2)+'。100% 偏移表示沿用本关的空间接点。支撑成本按实际长度计，「中部两段」从左起为第 '+(Math.floor(r.span/8))+' 和第 '+(Math.floor(r.span/8)+1)+' 段。试算范围限于表内六种布置。');
+}
+$('windStages').querySelectorAll('button').forEach(b=>b.onclick=()=>{variant=+b.dataset.level;tune()});
+for(const id of ['wind','lateral','ends'])$(id).onchange=tune;
+tune();
+const runs={
+  run:['19-Break','危桥断裂','邮差直接跑上危桥。刚超过额定值，失效桥面就撤掉了碰撞，角色继续下坠。'],
+  assist:['20-Leap','两次跳跃送达','两个低谷对应腾空。离开桥面后，负荷回落到自重。两次跳跃之间，角色在桥中央短暂落地。'],
+  braced:['22-Steady','全程步行送达','桥下加装支撑，同时换用额定值更高的桥面。角色保持接触也能安全通过。']
+};
+function drawTrace(){
+  const run=data.trials[method],v=run.values,s=$('foot'),H=161,w=initPlot(s,H);
+  const a=46,b=w-13,base=127,len=v.length-1, sx=i=>a+(b-a)*i/len,sy=r=>base-101*r;
+  for(const p of [0,.5,1]){
+    line(s,a,sy(p),b,sy(p),p===1?tone.risk:tone.track,1,p===1?'4 4':'');
+    label(s,a-6,sy(p)+4,pc(p,0),'end',p===1?tone.risk:tone.muted);
+  }
+  if(method==='assist'){
+    let start=-1;
+    for(let i=0;i<v.length;i++){
+      if(start<0 && !v[i][3] && v[i][1]>5 && Math.abs(v[i][0])<790)start=i;
+      if(start>=0 && v[i][3]){
+        svg(s,'rect',{x:sx(start),y:sy(1)+1,width:sx(i)-sx(start),height:99,fill:'#e3f2e5'});
+        if(sx(i)-sx(start)>30)label(s,sx((i+start)/2),92,'腾空','middle',tone.safe);
+        start=-1;
+      }
+    }
+  }
+  const color=method==='run'?tone.risk:tone.safe;
+  curve(s,v.map((r,i)=>[sx(i),sy(r[2])]),color,2.5);
+  const hi=v.findIndex(row=>row[2]===run.peak);
+  dot(s,sx(hi),sy(run.peak),4.3,color);
+  label(s,a,149,'0 秒');
+  label(s,b,149,(len/60).toFixed(2)+' 秒','end');
+  s.setAttribute('aria-label',runs[method][1]+'。从本轮重置到结算共 '+(len/60).toFixed(2)+' 秒，最高负荷 '+pc(run.peak));
+}
+function selectRun(key){
+  method=key;paint('pickRun','run',method);
+  const [file,head,detail]=runs[key],path='Screens/'+file+'.png',run=data.trials[key];
+  $('runnerPic').src=path;$('runnerPic').alt=head;$('actionShot').href=path;
+  msg('traceHead',head+' · 峰值 '+pc(run.peak));
+  msg('detailA',detail);
+  drawTrace();
+}
+$('pickRun').querySelectorAll('button').forEach(b=>b.onclick=()=>selectRun(b.dataset.run));
+selectRun('assist');
+const stationLabels=['空载对照','两桥同时加货','卸下货箱','重建并复位'];
+function viewStation(n){
+  const st=data.station, a=st.instances.BP_PostBridge, b=st.instances.BP_FrailBridge;
+  const shot='Screens/Station-'+st.images[n]+'.png';
+  const explanation=[
+    'A 桥有两根斜撑。B 桥没有斜撑，抗弯额定值也更低，仅靠桥面自重就接近了游戏设定的上限。',
+    'B 桥左端先断，重量转移后右端达到 '+pc(st.failure_waves[1].ratio)+'，也随之断开。中间两段失去支撑。A 桥仍可通行。',
+    'A 桥的读数回到自重。B 桥仍亮着红灯，桥面没有回来。此时表上显示的是第一次断裂前的读数。',
+    '关卡蓝图调用 Rebuild Walkway 重建两座桥，清除箱子和警报，再把试载车送回起点。B 桥仍按原来的额定值计算。'
+  ];
+  paint('steps','step',n);
+  $('stationPic').src=shot;$('stationPic').alt=stationLabels[n]+'。'+explanation[n];$('stationView').href=shot;
+  msg('stationTitle',stationLabels[n]);msg('stationTime','第 '+st.sample_frames[n]+' 帧');
+  for(const [key,bridge] of [['A',a],['B',b]]){
+    const count=bridge.deck_instances[n];
+    msg('ratio'+key,pc(bridge.ratios[n]));
+    $('ratio'+key).classList.toggle('hazard',!count);
+    msg('deck'+key,(count?'可通行':'已断裂')+' · '+count+'/4 段');
+  }
+  msg('stationReason',explanation[n]);
+}
+$('steps').querySelectorAll('button').forEach(b=>b.onclick=()=>viewStation(Number(b.dataset.step)));
+viewStation(1);
+const ses=data.session;
+msg('hardware','UE '+ses.engine.split('-')[0]+' · '+ses.build+' · '+ses.cpu+' · '+ses.gpu);
+msg('evidence','在两个近邻接点之间施加 ±1.5 像素的交替扰动。240 个样本中，逐次选择最近点切换了 '+data.jitter[0]+' 次，保留上次选择并设置切换余量后切换 '+data.jitter[1]+' 次。四关共进行 32 次过车回放，含 15、30、60 和 120 Hz 以及模拟卡顿，参考桥实测峰值和纯木桥首断车位都与预测一致。');
+const descriptions={route_scan:'全程重算 · 第四关',route_load:'移动车轴 · 单次',route_remove:'拆件预览 · 单次',
+  frame_factor:'重建 · 384 接点',frame_load:'试载 · 384 接点',screen_pick:'选点 · 2,048 候选'};
+function addRow(id,values){
+  const tr=$(id).insertRow();
+  for(const value of values)tr.insertCell().textContent=value;
+}
+function shortTime(x){return x>=1000?(x/1000).toFixed(2)+' ms':x.toFixed(1)+' µs'}
+for(const b of data.benchmark){
+  if(b.operation.startsWith('frame_')&&b.joints!==384)continue;
+  if(b.operation==='screen_pick'&&b.joints!==2048)continue;
+  addRow('cpuTimes',[descriptions[b.operation],b.iterations.toLocaleString('en'),shortTime(b.p50_us),shortTime(b.p95_us)]);
+}
+const titles={build:'静止建造',edit:'悬停换材',drive:'行车'};
+const res=data.frames[0];
+msg('frameIntro',ses.rhi+'，'+res.width+' × '+res.height+' 离屏渲染，取消帧率上限。第四关每个场景各测 400 帧。悬停组每 20 帧切换一次材料。数据来自游戏线程连续两帧间的墙钟耗时，包含等待，无法单独反映 GPU 时长。');
+for(const f of data.frames)addRow('frameTimes',[titles[f.scene],...[f.median_ms,f.p95_ms,f.p99_ms,f.max_ms].map(v=>v.toFixed(2)+' ms')]);
+const review=data.review, ref=review.refined;
+msg('refineNote','另用一套不调用 UE 的程序复算四关两种结构的所有车位、85 根构件的峰值和 480 组方案。间距缩至 1 cm 后，480 组中有 '+ref.changed+' 组改变通车结论。峰值最多上升 '+ref.max_change_pp.toFixed(5)+' 个百分点。');
+for(let i=1;i<=data.routes.length;i++){
+  const bare=review.routes.find(x=>x.level===i && x.design==='timber'), safe=review.routes.find(x=>x.level===i && x.design==='reference');
+  addRow('fineTable',[data.routes[i-1].name,(bare.first_over_cm-bare.first_over_1cm)+' cm',pc(safe.peak_10cm),pc(safe.peak_1cm)]);
+}
+const host=data.cooked;
+msg('hostNote','三个插件均显式启用。纯蓝图宿主没有手写的游戏模块。UE 自动生成临时目标，构建 '+host.game_binary+'。启动打包后的地图，读取两座桥的自重负荷，再与编辑器比较。表中第三个数值来自编辑器的跨中试载。');
+for(const [name,label] of [['BP_PostBridge','加固桥'],['BP_FrailBridge','危桥']]){
+  const measured=data.blueprints[name],reopened=host.instances[name];
+  addRow('hostTable',[label,...[measured.rest_ratio,reopened.rest_ratio,measured.midpoint_100_kg_ratio].map(v=>(100*v).toFixed(2)+'%')]);
+}
+const groups={Checks:'组件与关卡',WalkChecks:'角色碰撞与修复',InputTestChecks:'操作与过车',TrailTestChecks:'栈桥试跑',ShotsChecks:'画面场景',PerfChecks:'性能采样',MovieChecks:'邮车录像',TrailMovieChecks:'试跑录像',PluginCheck:'空白蓝图工程',StationChecks:'验桥站蓝图'};
+for(const [k,n] of Object.entries(data.counts)){
+  const li=document.createElement('li'),a=document.createElement('a');
+  a.href='Data/'+k+(k==='PluginCheck'?'.json':'.csv');a.textContent=groups[k]+' · '+n+' 项';
+  li.append(a);$('checkList').append(li);
+}
+let resize=0;
+window.addEventListener('resize',()=>{cancelAnimationFrame(resize);resize=requestAnimationFrame(()=>{drawChart();drawTrace()})});
+document.body.dataset.ready='yes';
+</script>
+</body>
+</html>

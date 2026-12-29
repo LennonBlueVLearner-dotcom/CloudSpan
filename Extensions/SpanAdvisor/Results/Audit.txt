@@ -1,0 +1,129 @@
+PASS  time slices converge within work limit
+PASS  stage 1 initial  complete enumeration
+PASS  stage 1 initial  every mask agrees with game cost, pass, peak, member and worst station
+PASS  stage 1 initial  Pareto choices and reconstructed materials match pairwise dominance
+PASS  stage 1 initial  reject stale and invalid choices
+PASS  stage 1 initial  81 material lock sets without new solves
+PASS  stage 1 initial  reject inconsistent, duplicate, foreign and stale locks
+PASS  stage 1 initial  reject stale diagnostics
+PASS  time slices converge within work limit
+PASS  stage 1 initial  cheapest search matches exhaustive result with reversed input
+PASS  time slices converge within work limit
+PASS  stage 1 initial  one point short is infeasible
+PASS  time slices converge within work limit
+PASS  stage 1 initial  exact budget accepted
+PASS  time slices converge within work limit
+PASS  stage 1 reference  complete enumeration
+PASS  stage 1 reference  every mask agrees with game cost, pass, peak, member and worst station
+PASS  stage 1 reference  Pareto choices and reconstructed materials match pairwise dominance
+PASS  stage 1 reference  reject stale and invalid choices
+PASS  stage 1 reference  81 material lock sets without new solves
+PASS  stage 1 reference  reject inconsistent, duplicate, foreign and stale locks
+PASS  stage 1 reference  reject stale diagnostics
+PASS  time slices converge within work limit
+PASS  stage 1 reference  cheapest search matches exhaustive result with reversed input
+PASS  time slices converge within work limit
+PASS  stage 1 reference  one point short is infeasible
+PASS  time slices converge within work limit
+PASS  stage 1 reference  exact budget accepted
+PASS  time slices converge within work limit
+PASS  stage 2 initial  complete enumeration
+PASS  stage 2 initial  every mask agrees with game cost, pass, peak, member and worst station
+PASS  stage 2 initial  Pareto choices and reconstructed materials match pairwise dominance
+PASS  stage 2 initial  reject stale and invalid choices
+PASS  stage 2 initial  729 material lock sets without new solves
+PASS  stage 2 initial  reject inconsistent, duplicate, foreign and stale locks
+PASS  stage 2 initial  reject stale diagnostics
+PASS  time slices converge within work limit
+PASS  stage 2 initial  cheapest search matches exhaustive result with reversed input
+PASS  time slices converge within work limit
+PASS  stage 2 reference  complete enumeration
+PASS  stage 2 reference  every mask agrees with game cost, pass, peak, member and worst station
+PASS  stage 2 reference  Pareto choices and reconstructed materials match pairwise dominance
+PASS  stage 2 reference  reject stale and invalid choices
+PASS  stage 2 reference  729 material lock sets without new solves
+PASS  stage 2 reference  reject inconsistent, duplicate, foreign and stale locks
+PASS  stage 2 reference  reject stale diagnostics
+PASS  time slices converge within work limit
+PASS  stage 2 reference  cheapest search matches exhaustive result with reversed input
+PASS  time slices converge within work limit
+PASS  stage 2 reference  one point short is infeasible
+PASS  time slices converge within work limit
+PASS  stage 2 reference  exact budget accepted
+PASS  time slices converge within work limit
+PASS  stage 3 initial  complete enumeration
+PASS  stage 3 initial  every mask agrees with game cost, pass, peak, member and worst station
+PASS  stage 3 initial  Pareto choices and reconstructed materials match pairwise dominance
+PASS  stage 3 initial  reject stale and invalid choices
+PASS  stage 3 initial  2187 material lock sets without new solves
+PASS  stage 3 initial  reject inconsistent, duplicate, foreign and stale locks
+PASS  stage 3 initial  reject stale diagnostics
+PASS  time slices converge within work limit
+PASS  stage 3 initial  cheapest search matches exhaustive result with reversed input
+PASS  time slices converge within work limit
+PASS  stage 3 reference  complete enumeration
+PASS  stage 3 reference  every mask agrees with game cost, pass, peak, member and worst station
+PASS  stage 3 reference  Pareto choices and reconstructed materials match pairwise dominance
+PASS  stage 3 reference  reject stale and invalid choices
+PASS  stage 3 reference  2187 material lock sets without new solves
+PASS  stage 3 reference  reject inconsistent, duplicate, foreign and stale locks
+PASS  stage 3 reference  reject stale diagnostics
+PASS  time slices converge within work limit
+PASS  stage 3 reference  cheapest search matches exhaustive result with reversed input
+PASS  time slices converge within work limit
+PASS  stage 3 reference  one point short is infeasible
+PASS  time slices converge within work limit
+PASS  stage 3 reference  exact budget accepted
+PASS  time slices converge within work limit
+PASS  stage 4 initial  complete enumeration
+PASS  stage 4 initial  every mask agrees with game cost, pass, peak, member and worst station
+PASS  stage 4 initial  Pareto choices and reconstructed materials match pairwise dominance
+PASS  stage 4 initial  reject stale and invalid choices
+PASS  stage 4 initial  6561 material lock sets without new solves
+PASS  stage 4 initial  reject inconsistent, duplicate, foreign and stale locks
+PASS  stage 4 initial  reject stale diagnostics
+PASS  time slices converge within work limit
+PASS  stage 4 initial  cheapest search matches exhaustive result with reversed input
+PASS  time slices converge within work limit
+PASS  stage 4 reference  complete enumeration
+PASS  stage 4 reference  every mask agrees with game cost, pass, peak, member and worst station
+PASS  stage 4 reference  Pareto choices and reconstructed materials match pairwise dominance
+PASS  stage 4 reference  reject stale and invalid choices
+PASS  stage 4 reference  6561 material lock sets without new solves
+PASS  stage 4 reference  reject inconsistent, duplicate, foreign and stale locks
+PASS  stage 4 reference  reject stale diagnostics
+PASS  time slices converge within work limit
+PASS  stage 4 reference  cheapest search matches exhaustive result with reversed input
+PASS  time slices converge within work limit
+PASS  stage 4 reference  one point short is infeasible
+PASS  time slices converge within work limit
+PASS  stage 4 reference  exact budget accepted
+PASS  four routes, initial and reference support layouts, 928 masks
+PASS  fresh start
+PASS  invalid slice does no work
+PASS  one unit, no partial recommendation
+PASS  cancel invalidates data
+PASS  missing upgrade target
+PASS  duplicate upgrade
+PASS  limit search space
+PASS  bad replacement capacity
+PASS  negative price
+PASS  price overflow
+PASS  invalid final load even in pruned price range
+PASS  bad target
+PASS  bad connectivity
+PASS  bad revision
+PASS  time slices converge within work limit
+PASS  stricter custom threshold enforced
+PASS  time slices converge within work limit
+PASS  no upgrades, rest only
+PASS  time slices converge within work limit
+PASS  unsupported members cannot win
+PASS  time slices converge within work limit
+PASS  unsupported loaded joint cannot win
+PASS  time slices converge within work limit
+PASS  exact price and stress ties break by mask
+PASS  defensive snapshot and one-unit schedule
+PASS  cancel after ready
+PASS  host's live bridge revision unchanged
+checks=128 failures=0 masks=928

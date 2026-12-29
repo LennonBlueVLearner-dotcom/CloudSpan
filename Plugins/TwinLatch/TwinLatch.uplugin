@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 101,
+    "VersionName": "1.0.1",
+    "FriendlyName": "TwinLatch",
+    "Description": "Stable selection and two-endpoint assembly for player-built pieces.",
+    "Category": "Gameplay",
+    "EnabledByDefault": false,
+    "CanContainContent": false,
+    "Modules": [
+        {
+            "Name": "TwinLatch",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

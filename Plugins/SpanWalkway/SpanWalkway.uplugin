@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 101,
+    "VersionName": "1.0.1",
+    "FriendlyName": "Span Walkway Example",
+    "Description": "Optional playable example connecting TwinLatch and SpanStress to actual character bases and collision.",
+    "Category": "Gameplay",
+    "EnabledByDefault": false,
+    "CanContainContent": false,
+    "Plugins": [
+        { "Name": "TwinLatch", "Enabled": true },
+        { "Name": "SpanStress", "Enabled": true }
+    ],
+    "Modules": [
+        { "Name": "SpanWalkway", "Type": "Runtime", "LoadingPhase": "Default" }
+    ]
+}

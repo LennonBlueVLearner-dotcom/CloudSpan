@@ -1,0 +1,9 @@
+{
+  "archive_sha256": "1424456bdeaf8db91962347e58ed2ff982c3255e5281b934b2b3c2026c00a4ee",
+  "plugins_sha256": {
+    "SpanStress": "33C77BE03B5851981F3978BA1B174446E5495830F02A194803AB407EFDD32CB1",
+    "SpanAdvisor": "0FB1A070575ADEEE80884D7DAE6016DA977F86692E865A7D84475AF3DA0FA213"
+  },
+  "project_binaries": false,
+  "probe": "[2026.12.29-09.43.14:493][  0]LogPython: SPANADVISOR_KIT_PASS masks=4 units=12 cost=22 stale=blocked pinned=2"
+}

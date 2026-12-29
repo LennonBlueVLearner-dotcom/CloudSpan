@@ -1,0 +1,42 @@
+{
+    "FileVersion": 3,
+    "EngineAssociation": "5.9",
+    "Category": "Games",
+    "Description": "CloudSpan - construct, test and deliver through the highland passes.",
+    "Modules": [
+        {
+            "Name": "CloudSpan",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ],
+    "Plugins": [
+        {
+            "Name": "TwinLatch",
+            "Enabled": true
+        },
+        {
+            "Name": "SpanStress",
+            "Enabled": true
+        },
+        {
+            "Name": "SpanWalkway",
+            "Enabled": true
+        },
+        {
+            "Name": "ProceduralMeshComponent",
+            "Enabled": true
+        },
+        {
+            "Name": "EnhancedInput",
+            "Enabled": true
+        },
+        {
+            "Name": "PythonScriptPlugin",
+            "Enabled": true,
+            "TargetAllowList": [
+                "Editor"
+            ]
+        }
+    ]
+}

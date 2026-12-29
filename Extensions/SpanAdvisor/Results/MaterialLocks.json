@@ -1,0 +1,83 @@
+{
+  "tested": 19116,
+  "affordable": 4623,
+  "cost_changes": 0,
+  "feasibility_changes": 0,
+  "rank_changes": 0,
+  "largest_regret": 0.0,
+  "example": null,
+  "groups": [
+    {
+      "level": 1,
+      "reference": 0,
+      "tested": 81,
+      "affordable": 0,
+      "cost_changes": 0,
+      "feasibility_changes": 0,
+      "rank_changes": 0
+    },
+    {
+      "level": 1,
+      "reference": 1,
+      "tested": 81,
+      "affordable": 16,
+      "cost_changes": 0,
+      "feasibility_changes": 0,
+      "rank_changes": 0
+    },
+    {
+      "level": 2,
+      "reference": 0,
+      "tested": 729,
+      "affordable": 0,
+      "cost_changes": 0,
+      "feasibility_changes": 0,
+      "rank_changes": 0
+    },
+    {
+      "level": 2,
+      "reference": 1,
+      "tested": 729,
+      "affordable": 64,
+      "cost_changes": 0,
+      "feasibility_changes": 0,
+      "rank_changes": 0
+    },
+    {
+      "level": 3,
+      "reference": 0,
+      "tested": 2187,
+      "affordable": 0,
+      "cost_changes": 0,
+      "feasibility_changes": 0,
+      "rank_changes": 0
+    },
+    {
+      "level": 3,
+      "reference": 1,
+      "tested": 2187,
+      "affordable": 1248,
+      "cost_changes": 0,
+      "feasibility_changes": 0,
+      "rank_changes": 0
+    },
+    {
+      "level": 4,
+      "reference": 0,
+      "tested": 6561,
+      "affordable": 0,
+      "cost_changes": 0,
+      "feasibility_changes": 0,
+      "rank_changes": 0
+    },
+    {
+      "level": 4,
+      "reference": 1,
+      "tested": 6561,
+      "affordable": 3295,
+      "cost_changes": 0,
+      "feasibility_changes": 0,
+      "rank_changes": 0
+    }
+  ]
+}

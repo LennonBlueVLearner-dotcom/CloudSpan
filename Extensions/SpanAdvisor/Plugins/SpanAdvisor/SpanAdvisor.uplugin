@@ -1,0 +1,23 @@
+{
+    "FileVersion": 3,
+    "Version": 100,
+    "VersionName": "1.0.0",
+    "FriendlyName": "Span Advisor",
+    "Description": "Time-sliced fixed-frame member selection under a game budget.",
+    "Category": "Gameplay",
+    "EnabledByDefault": false,
+    "CanContainContent": false,
+    "Plugins": [
+        {
+            "Name": "SpanStress",
+            "Enabled": true
+        }
+    ],
+    "Modules": [
+        {
+            "Name": "SpanAdvisor",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

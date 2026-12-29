@@ -1,0 +1,24 @@
+**/Binaries/
+**/Intermediate/
+**/DerivedDataCache/
+**/Saved/
+*.VC.db
+*.sln
+*.suo
+.vs/
+.work/
+*.zip
+__pycache__/
+Dist/
+
+# Local credentials and build artifacts
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+*.pfx
+*.log
+*.zip
