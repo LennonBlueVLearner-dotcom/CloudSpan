@@ -1,0 +1,62 @@
+{
+  "peak_before_gain": 14354.2080078125,
+  "gain": 1.797382341537614,
+  "frames": 420,
+  "fps": 30,
+  "sounds": [
+    {
+      "frame": 45.5,
+      "source": "S_Crack",
+      "volume": 0.63,
+      "pitch": 0.91
+    },
+    {
+      "frame": 79.0,
+      "source": "S_Set",
+      "volume": 0.49,
+      "pitch": 1.16
+    },
+    {
+      "frame": 122.5,
+      "source": "S_Snap",
+      "volume": 0.26,
+      "pitch": 1.25
+    },
+    {
+      "frame": 147.5,
+      "source": "S_Snap",
+      "volume": 0.22,
+      "pitch": 0.73
+    },
+    {
+      "frame": 153.5,
+      "source": "S_Snap",
+      "volume": 0.26,
+      "pitch": 1.25
+    },
+    {
+      "frame": 178.5,
+      "source": "S_Snap",
+      "volume": 0.22,
+      "pitch": 0.73
+    },
+    {
+      "frame": 208.0,
+      "source": "S_Bell",
+      "volume": 0.5,
+      "pitch": 1.07
+    },
+    {
+      "frame": 237.0,
+      "source": "S_Set",
+      "volume": 0.49,
+      "pitch": 1.16
+    },
+    {
+      "frame": 367.5,
+      "source": "S_Bell",
+      "volume": 0.5,
+      "pitch": 1.07
+    }
+  ]
+}

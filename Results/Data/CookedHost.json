@@ -1,0 +1,25 @@
+{
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "configuration": "Win64 Development",
+  "map": "/Game/QA_Standalone",
+  "source_directory": false,
+  "generated_target": true,
+  "game_binary": "WalkwayProbe.exe",
+  "plugins": {
+    "TwinLatch": "1.0.1",
+    "SpanStress": "1.0.1",
+    "SpanWalkway": "1.0.1"
+  },
+  "instances": {
+    "BP_PostBridge": {
+      "rest_ratio": 0.066818,
+      "braces": true,
+      "ready": true
+    },
+    "BP_FrailBridge": {
+      "rest_ratio": 0.916555,
+      "braces": false,
+      "ready": true
+    }
+  }
+}

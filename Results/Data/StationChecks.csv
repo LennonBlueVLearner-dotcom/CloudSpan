@@ -1,0 +1,43 @@
+frame,check,passed
+6,two placed Blueprint bridges,1
+6,possessed Blueprint cart,1
+6,Blueprint HUD,1
+6,Cargo_BP_PostBridge,1
+6,Cargo_BP_FrailBridge,1
+6,Meter_BP_PostBridge,1
+6,Meter_BP_FrailBridge,1
+6,Overload,1
+36,100 kg,1
+36,both meters show self weight,1
+36,no initial cargo or alarm,1
+61,hold C to inspect both spans,1
+61,set cargo and automatic break events,1
+61,two meter readings after load,1
+61,no stacking on repeat,1
+80,set cargo and automatic break events,1
+80,two meter readings after load,1
+80,no stacking on repeat,1
+99,unload without repairing,1
+117,repair button clears alarm,1
+117,return to start,1
+218,cart on braced bridge,1
+248,airborne removes the load,1
+306,landing restores contact,1
+343,hold C to inspect both spans,1
+444,release C to follow,1
+464,safe crossing,1
+586,second lane reached,1
+787,cart breaks weak span and falls,1
+822,repair button clears alarm,1
+822,return to start,1
+828,write trace,1
+828,Start,1
+828,Cargo,1
+828,Contact,1
+828,Jump,1
+828,Midpoint,1
+828,Overview,1
+828,Delivery,1
+828,Weak,1
+828,Fall,1
+828,Repair,1

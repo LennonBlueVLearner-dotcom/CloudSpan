@@ -1,0 +1,57 @@
+{
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "empty_project": true,
+  "game_module": false,
+  "mode": "reopen",
+  "passes": 38,
+  "checks": {
+    "BP_PostBridge_load": true,
+    "BP_PostBridge_defaults_saved": true,
+    "BP_PostBridge_class": true,
+    "BP_PostBridge_spawned": true,
+    "BP_PostBridge_deck_material": true,
+    "BP_PostBridge_strut_material": true,
+    "BP_PostBridge_braces": true,
+    "BP_PostBridge_rebuild": true,
+    "BP_PostBridge_rest": true,
+    "BP_PostBridge_four_decks": true,
+    "BP_PostBridge_deck_applied": true,
+    "BP_PostBridge_strut_applied": true,
+    "BP_PostBridge_strut_count": true,
+    "BP_PostBridge_both_components": true,
+    "BP_PostBridge_100_kg": true,
+    "BP_PostBridge_cargo": true,
+    "BP_PostBridge_behaviour": true,
+    "BP_PostBridge_repair": true,
+    "BP_PostBridge_removed": true,
+    "BP_FrailBridge_load": true,
+    "BP_FrailBridge_defaults_saved": true,
+    "BP_FrailBridge_class": true,
+    "BP_FrailBridge_spawned": true,
+    "BP_FrailBridge_deck_material": true,
+    "BP_FrailBridge_strut_material": true,
+    "BP_FrailBridge_braces": true,
+    "BP_FrailBridge_rebuild": true,
+    "BP_FrailBridge_rest": true,
+    "BP_FrailBridge_four_decks": true,
+    "BP_FrailBridge_deck_applied": true,
+    "BP_FrailBridge_strut_applied": true,
+    "BP_FrailBridge_strut_count": true,
+    "BP_FrailBridge_both_components": true,
+    "BP_FrailBridge_100_kg": true,
+    "BP_FrailBridge_cargo": true,
+    "BP_FrailBridge_behaviour": true,
+    "BP_FrailBridge_repair": true,
+    "BP_FrailBridge_removed": true
+  },
+  "measurements": {
+    "BP_PostBridge": {
+      "rest_ratio": 0.06681836364289737,
+      "midpoint_100_kg_ratio": 0.08663261344028594
+    },
+    "BP_FrailBridge": {
+      "rest_ratio": 0.9165547445255487,
+      "midpoint_100_kg_ratio": 1.0597664233576656
+    }
+  }
+}

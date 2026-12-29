@@ -1,0 +1,27 @@
+frame,test,pass
+3,spawn portable actor,1
+3,sockets and instances,1
+3,single load on braced span,1
+3,diagonal slope rebuild,1
+3,last walking surface aligns,1
+3,world cargo accepted,1
+3,cargo sampled,1
+3,off deck cargo removed,1
+3,bad geometry leaves no old collision,1
+3,unbraced bridge self weight,1
+3,unsafe preview is read only,1
+3,spawn test character,1
+8,falling character adds no load,1
+61,real capsule is based on deck,1
+61,player plus explicit tracker counted once,1
+61,grounded character equals point load,1
+81,jump removes load,1
+146,landing restores load,1
+154,warning mode keeps collision and warns once,1
+164,one overload and one break event,1
+164,real collision removed at failure,1
+164,registries agree after break,1
+220,character falls through opening,1
+220,repair restores physical deck,1
+277,can land after repair,1
+282,opt out of player sampling,1

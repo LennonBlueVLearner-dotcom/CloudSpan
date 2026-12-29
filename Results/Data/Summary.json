@@ -1,0 +1,644 @@
+{
+  "benchmark": [
+    {
+      "operation": "route_scan",
+      "joints": 18,
+      "members": 31,
+      "iterations": 120,
+      "p50_us": 3715.1,
+      "p95_us": 3877.8,
+      "p99_us": 4176.0,
+      "worst_us": 4214.9
+    },
+    {
+      "operation": "route_load",
+      "joints": 18,
+      "members": 31,
+      "iterations": 2000,
+      "p50_us": 10.5,
+      "p95_us": 11.1,
+      "p99_us": 13.0,
+      "worst_us": 135.3
+    },
+    {
+      "operation": "route_remove",
+      "joints": 18,
+      "members": 31,
+      "iterations": 320,
+      "p50_us": 53.9,
+      "p95_us": 218.2,
+      "p99_us": 260.8,
+      "worst_us": 262.8
+    },
+    {
+      "operation": "frame_factor",
+      "joints": 16,
+      "members": 29,
+      "iterations": 250,
+      "p50_us": 25.5,
+      "p95_us": 28.2,
+      "p99_us": 51.5,
+      "worst_us": 267.2
+    },
+    {
+      "operation": "frame_load",
+      "joints": 16,
+      "members": 29,
+      "iterations": 1200,
+      "p50_us": 8.9,
+      "p95_us": 9.3,
+      "p99_us": 10.4,
+      "worst_us": 14.8
+    },
+    {
+      "operation": "frame_factor",
+      "joints": 64,
+      "members": 125,
+      "iterations": 250,
+      "p50_us": 113.2,
+      "p95_us": 118.6,
+      "p99_us": 143.2,
+      "worst_us": 202.5
+    },
+    {
+      "operation": "frame_load",
+      "joints": 64,
+      "members": 125,
+      "iterations": 1200,
+      "p50_us": 38.9,
+      "p95_us": 43.7,
+      "p99_us": 78.2,
+      "worst_us": 244.2
+    },
+    {
+      "operation": "frame_factor",
+      "joints": 192,
+      "members": 381,
+      "iterations": 80,
+      "p50_us": 337.1,
+      "p95_us": 367.8,
+      "p99_us": 532.5,
+      "worst_us": 532.5
+    },
+    {
+      "operation": "frame_load",
+      "joints": 192,
+      "members": 381,
+      "iterations": 420,
+      "p50_us": 116.4,
+      "p95_us": 131.2,
+      "p99_us": 149.1,
+      "worst_us": 313.3
+    },
+    {
+      "operation": "frame_factor",
+      "joints": 384,
+      "members": 765,
+      "iterations": 80,
+      "p50_us": 682.7,
+      "p95_us": 812.9,
+      "p99_us": 1683.5,
+      "worst_us": 1683.5
+    },
+    {
+      "operation": "frame_load",
+      "joints": 384,
+      "members": 765,
+      "iterations": 420,
+      "p50_us": 234.9,
+      "p95_us": 249.7,
+      "p99_us": 348.0,
+      "worst_us": 506.9
+    },
+    {
+      "operation": "screen_pick",
+      "joints": 32,
+      "members": 0,
+      "iterations": 2000,
+      "p50_us": 0.1,
+      "p95_us": 0.2,
+      "p99_us": 0.2,
+      "worst_us": 0.2
+    },
+    {
+      "operation": "screen_pick",
+      "joints": 256,
+      "members": 0,
+      "iterations": 2000,
+      "p50_us": 0.8,
+      "p95_us": 0.9,
+      "p99_us": 2.2,
+      "worst_us": 34.9
+    },
+    {
+      "operation": "screen_pick",
+      "joints": 2048,
+      "members": 0,
+      "iterations": 2000,
+      "p50_us": 6.2,
+      "p95_us": 6.3,
+      "p99_us": 11.9,
+      "worst_us": 23.5
+    },
+    {
+      "operation": "screen_pick",
+      "joints": 8192,
+      "members": 0,
+      "iterations": 2000,
+      "p50_us": 24.7,
+      "p95_us": 25.8,
+      "p99_us": 29.9,
+      "worst_us": 94.8
+    }
+  ],
+  "frames": [
+    {
+      "scene": "build",
+      "width": 1600,
+      "height": 900,
+      "count": 400,
+      "mean_ms": 2.78439,
+      "median_ms": 2.70205,
+      "p95_ms": 3.5229,
+      "p99_ms": 3.9589,
+      "max_ms": 4.343,
+      "throughput_fps": 359.14
+    },
+    {
+      "scene": "edit",
+      "width": 1600,
+      "height": 900,
+      "count": 400,
+      "mean_ms": 3.12473,
+      "median_ms": 2.4783,
+      "p95_ms": 6.6971,
+      "p99_ms": 12.0058,
+      "max_ms": 13.206,
+      "throughput_fps": 320.03
+    },
+    {
+      "scene": "drive",
+      "width": 1600,
+      "height": 900,
+      "count": 400,
+      "mean_ms": 5.28258,
+      "median_ms": 5.3334,
+      "p95_ms": 6.9769,
+      "p99_ms": 7.8144,
+      "max_ms": 10.914,
+      "throughput_fps": 189.3
+    }
+  ],
+  "counts": {
+    "Checks": 168,
+    "WalkChecks": 26,
+    "InputTestChecks": 162,
+    "TrailTestChecks": 6,
+    "ShotsChecks": 3,
+    "PerfChecks": 23,
+    "MovieChecks": 2,
+    "TrailMovieChecks": 5,
+    "PluginCheck": 38,
+    "StationChecks": 42
+  },
+  "session": {
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "engine": "5.9.0-61469031+++UE5+Release-5.9",
+    "build": "Win64 Development",
+    "rhi": "D3D11",
+    "media": true
+  },
+  "jitter": [
+    239,
+    0
+  ],
+  "station": {
+    "archive_sha256": "b0ab88391836901e6d9befee850d992294e736ffd6744be984a16c27b6c954a0",
+    "configuration": "Win64 Development",
+    "plugin_source_build": false,
+    "map": "/Game/SpanStation/L_Inspection",
+    "generated_target": true,
+    "project_modules": false,
+    "game_mode": "BP_StationMode",
+    "pawn": "BP_LoadCart",
+    "inputs": [
+      "rest",
+      "T",
+      "Y",
+      "R"
+    ],
+    "sample_frames": [
+      20,
+      40,
+      60,
+      83
+    ],
+    "images": [
+      "Empty",
+      "Cargo",
+      "Unload",
+      "Rebuilt"
+    ],
+    "instances": {
+      "BP_PostBridge": {
+        "ratios": [
+          0.066818,
+          0.086633,
+          0.066818,
+          0.066818
+        ],
+        "broken_after_input": [
+          false,
+          false,
+          false
+        ],
+        "deck_instances": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "BP_FrailBridge": {
+        "ratios": [
+          0.916555,
+          1.059766,
+          1.059766,
+          0.916555
+        ],
+        "broken_after_input": [
+          true,
+          true,
+          false
+        ],
+        "deck_instances": [
+          4,
+          0,
+          0,
+          4
+        ]
+      }
+    },
+    "failure_waves": [
+      {
+        "member": 0,
+        "wave": 1,
+        "cause": "Bending",
+        "ratio": 1.059766,
+        "alpha": 0.0
+      },
+      {
+        "member": 3,
+        "wave": 2,
+        "cause": "Bending",
+        "ratio": 3.666219,
+        "alpha": 1.0
+      },
+      {
+        "member": 1,
+        "wave": 3,
+        "cause": "Detached"
+      },
+      {
+        "member": 2,
+        "wave": 3,
+        "cause": "Detached"
+      }
+    ],
+    "source_archive": "80ea95ee60e08272a8cb2b36935b9fcbdfa79af9d757634202512d161ca58e46",
+    "live_hz": [
+      75,
+      90,
+      120,
+      144,
+      165,
+      240
+    ],
+    "drive": [
+      {
+        "lane": "A",
+        "frame": 139,
+        "state": "airborne",
+        "x_cm": -315.611061,
+        "y_cm": 335,
+        "z_cm": 160.747222,
+        "passed": 1
+      },
+      {
+        "lane": "A",
+        "frame": 361,
+        "state": "delivered",
+        "x_cm": 1243.193989,
+        "y_cm": 357.34419,
+        "z_cm": 94.336706,
+        "passed": 1
+      },
+      {
+        "lane": "B",
+        "frame": 312,
+        "state": "fell",
+        "x_cm": 185.348124,
+        "y_cm": -309.264751,
+        "z_cm": -547.850001,
+        "passed": 1
+      },
+      {
+        "lane": "B",
+        "frame": 348,
+        "state": "reset",
+        "x_cm": -1240,
+        "y_cm": 335,
+        "z_cm": 92.699999,
+        "passed": 1
+      }
+    ],
+    "checks": 42
+  },
+  "rates": [
+    20,
+    24,
+    30,
+    45,
+    50,
+    60,
+    70
+  ],
+  "blueprints": {
+    "BP_PostBridge": {
+      "rest_ratio": 0.06681836364289737,
+      "midpoint_100_kg_ratio": 0.08663261344028594
+    },
+    "BP_FrailBridge": {
+      "rest_ratio": 0.9165547445255487,
+      "midpoint_100_kg_ratio": 1.0597664233576656
+    }
+  },
+  "cooked": {
+    "engine": "5.9.0-61469031+++UE5+Release-5.9",
+    "configuration": "Win64 Development",
+    "map": "/Game/QA_Standalone",
+    "source_directory": false,
+    "generated_target": true,
+    "game_binary": "WalkwayProbe.exe",
+    "plugins": {
+      "TwinLatch": "1.0.1",
+      "SpanStress": "1.0.1",
+      "SpanWalkway": "1.0.1"
+    },
+    "instances": {
+      "BP_PostBridge": {
+        "rest_ratio": 0.066818,
+        "braces": true,
+        "ready": true
+      },
+      "BP_FrailBridge": {
+        "rest_ratio": 0.916555,
+        "braces": false,
+        "ready": true
+      }
+    }
+  },
+  "review": {
+    "tolerance": 2e-06,
+    "routes": [
+      {
+        "level": 1,
+        "design": "timber",
+        "count": 247,
+        "member_peaks": 0,
+        "max_ratio_delta": 4.999999858590343e-09,
+        "max_member_delta": 0.0,
+        "max_critical_gap": 3.885780586188048e-16,
+        "first_over_cm": -600,
+        "peak_10cm": 1.5428161846153836,
+        "fine_count": 2461,
+        "peak_1cm": 1.5428223562490975,
+        "peak_1cm_x": -241,
+        "first_over_1cm": -609
+      },
+      {
+        "level": 1,
+        "design": "reference",
+        "count": 247,
+        "member_peaks": 6,
+        "max_ratio_delta": 4.985546364633109e-09,
+        "max_member_delta": 4.8710202538160274e-11,
+        "max_critical_gap": 2.7755575615628914e-17,
+        "first_over_cm": null,
+        "peak_10cm": 0.5188553891051592,
+        "fine_count": 2461,
+        "peak_1cm": 0.5189010051904186,
+        "peak_1cm_x": 83,
+        "first_over_1cm": null
+      },
+      {
+        "level": 2,
+        "design": "timber",
+        "count": 327,
+        "member_peaks": 0,
+        "max_ratio_delta": 4.999997527121991e-09,
+        "max_member_delta": 0.0,
+        "max_critical_gap": 1.1102230246251565e-16,
+        "first_over_cm": -1200,
+        "peak_10cm": 3.3773817692307793,
+        "fine_count": 3261,
+        "peak_1cm": 3.377395677211549,
+        "peak_1cm_x": -378,
+        "first_over_1cm": -1205
+      },
+      {
+        "level": 2,
+        "design": "reference",
+        "count": 327,
+        "member_peaks": 21,
+        "max_ratio_delta": 8.641139415122012e-09,
+        "max_member_delta": 2.2848684444465306e-08,
+        "max_critical_gap": 3.0531133177191805e-16,
+        "first_over_cm": null,
+        "peak_10cm": 0.4841789150386471,
+        "fine_count": 3261,
+        "peak_1cm": 0.4842853980593006,
+        "peak_1cm_x": -987,
+        "first_over_1cm": null
+      },
+      {
+        "level": 3,
+        "design": "timber",
+        "count": 367,
+        "member_peaks": 0,
+        "max_ratio_delta": 4.994354707577031e-09,
+        "max_member_delta": 0.0,
+        "max_critical_gap": 0.0,
+        "first_over_cm": -1490,
+        "peak_10cm": 5.05332160157139,
+        "fine_count": 3661,
+        "peak_1cm": 5.053394446022427,
+        "peak_1cm_x": -445,
+        "first_over_1cm": -1496
+      },
+      {
+        "level": 3,
+        "design": "reference",
+        "count": 367,
+        "member_peaks": 27,
+        "max_ratio_delta": 4.987815771517745e-09,
+        "max_member_delta": 4.9490272990837525e-11,
+        "max_critical_gap": 0.0,
+        "first_over_cm": null,
+        "peak_10cm": 0.5595183378100859,
+        "fine_count": 3661,
+        "peak_1cm": 0.5597229452832297,
+        "peak_1cm_x": 835,
+        "first_over_1cm": null
+      },
+      {
+        "level": 4,
+        "design": "timber",
+        "count": 407,
+        "member_peaks": 0,
+        "max_ratio_delta": 4.9980766192447845e-09,
+        "max_member_delta": 0.0,
+        "max_critical_gap": 0.0,
+        "first_over_cm": -2030,
+        "peak_10cm": 6.965535223830242,
+        "fine_count": 4061,
+        "peak_1cm": 6.9655635619603915,
+        "peak_1cm_x": -513,
+        "first_over_1cm": -2030
+      },
+      {
+        "level": 4,
+        "design": "reference",
+        "count": 407,
+        "member_peaks": 31,
+        "max_ratio_delta": 2.3950680994033746e-07,
+        "max_member_delta": 1.8210234975502004e-07,
+        "max_critical_gap": 0.0,
+        "first_over_cm": null,
+        "peak_10cm": 0.9611682831117556,
+        "fine_count": 4061,
+        "peak_1cm": 0.9612459963702005,
+        "peak_1cm_x": -1383,
+        "first_over_1cm": null
+      }
+    ],
+    "tuning": [
+      {
+        "level": 3,
+        "count": 240,
+        "max_ratio_delta": 4.963961285353591e-07,
+        "max_critical_gap": 0.0
+      },
+      {
+        "level": 4,
+        "count": 240,
+        "max_ratio_delta": 6.502701110910891e-07,
+        "max_critical_gap": 0.0
+      }
+    ],
+    "refined": {
+      "count": 480,
+      "max_change_pp": 0.0432281,
+      "changed": 0
+    }
+  },
+  "routes": [
+    {
+      "name": "松针峡",
+      "span": 16,
+      "kg": 2100,
+      "wind": 0.0,
+      "cost": 22,
+      "budget": 25,
+      "timber": 16,
+      "first": 63,
+      "peak": 131,
+      "lost": 4,
+      "fall": 1,
+      "x0": -1230.0,
+      "stations": 247,
+      "first_x_cm": -600.0,
+      "actual_timber_peak": 1.03062382,
+      "intact_timber_peak": 1.54281618,
+      "reference_peak": 0.51885539
+    },
+    {
+      "name": "白桦渡",
+      "span": 24,
+      "kg": 3000,
+      "wind": 0.0,
+      "cost": 75,
+      "budget": 79,
+      "timber": 24,
+      "first": 43,
+      "peak": 64,
+      "lost": 6,
+      "fall": 1,
+      "x0": -1630.0,
+      "stations": 327,
+      "first_x_cm": -1200.0,
+      "actual_timber_peak": 1.01550793,
+      "intact_timber_peak": 3.37738177,
+      "reference_peak": 0.48417892
+    },
+    {
+      "name": "侧风岭",
+      "span": 28,
+      "kg": 3900,
+      "wind": 0.14,
+      "cost": 109,
+      "budget": 113,
+      "timber": 28,
+      "first": 34,
+      "peak": 267,
+      "lost": 7,
+      "fall": 1,
+      "x0": -1830.0,
+      "stations": 367,
+      "first_x_cm": -1490.0,
+      "actual_timber_peak": 1.02695496,
+      "intact_timber_peak": 5.0533216,
+      "reference_peak": 0.55951834
+    },
+    {
+      "name": "日落隘口",
+      "span": 32,
+      "kg": 4700,
+      "wind": 0.22,
+      "cost": 151,
+      "budget": 155,
+      "timber": 32,
+      "first": 0,
+      "peak": 65,
+      "lost": 8,
+      "fall": 0,
+      "x0": -2030.0,
+      "stations": 407,
+      "first_x_cm": -2030.0,
+      "actual_timber_peak": 1.28787692,
+      "intact_timber_peak": 6.96553522,
+      "reference_peak": 0.96116817
+    }
+  ],
+  "trials": {
+    "run": {
+      "peak": 1.000808986,
+      "jumps": 0,
+      "first": 1,
+      "last": 103
+    },
+    "assist": {
+      "peak": 0.989991097,
+      "jumps": 2,
+      "first": 170,
+      "last": 428
+    },
+    "braced": {
+      "peak": 0.088035111,
+      "jumps": 0,
+      "first": 486,
+      "last": 747
+    }
+  }
+}

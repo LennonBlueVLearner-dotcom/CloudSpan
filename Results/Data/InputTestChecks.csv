@@ -1,0 +1,163 @@
+frame,test,pass
+12,UE H,1
+17,UE Enter,1
+22,UE Space,1
+28,UE R,1
+36,UE Z,1
+44,UE left press starts drag,1
+48,UE drag preview,1
+52,UE release builds,1
+64,UE two clicks build,1
+66,active UI hit target,1
+71,HUD undo,1
+72,active UI hit target,1
+77,HUD redo,1
+78,active UI hit target,1
+83,HUD starts van,1
+84,active UI hit target,1
+87,HUD pause,1
+95,modal blocks underlying pick,1
+105,no hidden edits in close up,1
+112,world projection end,1
+112,world pick excludes existing beam,1
+112,UE serialize save,1
+112,UE deserialize scores and options,1
+112,saved plan round trip,1
+112,saved plan round trip,1
+112,saved plan round trip,1
+112,saved plan round trip,1
+112,reject malformed or unaffordable save,1
+112,reject malformed or unaffordable save,1
+112,reject malformed or unaffordable save,1
+112,reject malformed or unaffordable save,1
+112,reject malformed or unaffordable save,1
+112,reject malformed or unaffordable save,1
+112,screen choose start,1
+112,hover does not build,1
+112,preview equals built,1
+112,manual level one,1
+112,undo,1
+112,redo,1
+112,cut preview,1
+112,cut commit,1
+112,budget hint,1
+112,budget blocked,1
+112,guide,1
+112,place stage1 id120,1
+112,place stage1 id324,1
+112,assembled route,1
+112,drive stage1 hz15,1
+112,drive stage1 hz30,1
+112,drive stage1 hz60,1
+112,drive stage1 hz120,1
+112,fail stage1 hz15,1
+112,fail stage1 hz30,1
+112,fail stage1 hz60,1
+112,fail stage1 hz120,1
+112,gap cannot start,1
+112,place stage2 id304,1
+112,place stage2 id120,1
+112,place stage2 id526,1
+112,place stage2 id121,1
+112,place stage2 id222,1
+112,place stage2 id323,1
+112,place stage2 id424,1
+112,place stage2 id525,1
+112,place stage2 id2122,1
+112,place stage2 id122,1
+112,place stage2 id2223,1
+112,place stage2 id223,1
+112,place stage2 id2324,1
+112,place stage2 id423,1
+112,place stage2 id2425,1
+112,place stage2 id524,1
+112,assembled route,1
+112,drive stage2 hz15,1
+112,drive stage2 hz30,1
+112,drive stage2 hz60,1
+112,drive stage2 hz120,1
+112,fail stage2 hz15,1
+112,fail stage2 hz30,1
+112,fail stage2 hz60,1
+112,fail stage2 hz120,1
+112,gap cannot start,1
+112,place stage3 id1,1
+112,place stage3 id203,1
+112,place stage3 id304,1
+112,place stage3 id607,1
+112,place stage3 id121,1
+112,place stage3 id222,1
+112,place stage3 id323,1
+112,place stage3 id424,1
+112,place stage3 id525,1
+112,place stage3 id626,1
+112,place stage3 id2122,1
+112,place stage3 id122,1
+112,place stage3 id2223,1
+112,place stage3 id223,1
+112,place stage3 id2324,1
+112,place stage3 id423,1
+112,place stage3 id2425,1
+112,place stage3 id524,1
+112,place stage3 id2526,1
+112,place stage3 id625,1
+112,place stage3 id2021,1
+112,place stage3 id2627,1
+112,assembled route,1
+112,drive stage3 hz15,1
+112,drive stage3 hz30,1
+112,drive stage3 hz60,1
+112,drive stage3 hz120,1
+112,fail stage3 hz15,1
+112,fail stage3 hz30,1
+112,fail stage3 hz60,1
+112,fail stage3 hz120,1
+112,gap cannot start,1
+112,place stage4 id102,1
+112,place stage4 id203,1
+112,place stage4 id304,1
+112,place stage4 id405,1
+112,place stage4 id506,1
+112,place stage4 id607,1
+112,place stage4 id222,1
+112,place stage4 id323,1
+112,place stage4 id424,1
+112,place stage4 id525,1
+112,place stage4 id626,1
+112,place stage4 id2122,1
+112,place stage4 id122,1
+112,place stage4 id2223,1
+112,place stage4 id223,1
+112,place stage4 id2324,1
+112,place stage4 id324,1
+112,place stage4 id2425,1
+112,place stage4 id524,1
+112,place stage4 id2526,1
+112,place stage4 id625,1
+112,place stage4 id2627,1
+112,place stage4 id726,1
+112,assembled route,1
+112,drive stage4 hz15,1
+112,drive stage4 hz30,1
+112,drive stage4 hz60,1
+112,drive stage4 hz120,1
+112,fail stage4 hz15,1
+112,fail stage4 hz30,1
+112,fail stage4 hz60,1
+112,fail stage4 hz120,1
+112,export Crossings.csv,1
+112,export Joints.csv,1
+112,export Designs.csv,1
+119,UE F2 possess,1
+124,UE G enable assist,1
+129,UE 1 reinforced,1
+134,UE C wide view,1
+148,UE D moves character,1
+157,UE space jump,1
+168,UE R respawn,1
+173,UE 2 frail,1
+180,UE escape preserves bridge,1
+182,back in interactive build mode,1
+183,HUD trial hit target,1
+188,HUD enters trial,1
+194,UE F2 returns,1

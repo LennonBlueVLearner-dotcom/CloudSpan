@@ -1,0 +1,8 @@
+{
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "build": "Win64 Development",
+  "rhi": "D3D11",
+  "media": true
+}

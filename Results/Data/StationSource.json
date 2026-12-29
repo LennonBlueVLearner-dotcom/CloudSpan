@@ -1,0 +1,94 @@
+{
+  "archive_sha256": "80ea95ee60e08272a8cb2b36935b9fcbdfa79af9d757634202512d161ca58e46",
+  "configuration": "Win64 Development",
+  "plugin_source_build": true,
+  "map": "/Game/SpanStation/L_Inspection",
+  "generated_target": true,
+  "project_modules": false,
+  "game_mode": "BP_StationMode",
+  "pawn": "BP_LoadCart",
+  "inputs": [
+    "rest",
+    "T",
+    "Y",
+    "R"
+  ],
+  "sample_frames": [
+    20,
+    40,
+    60,
+    83
+  ],
+  "images": [
+    "Empty",
+    "Cargo",
+    "Unload",
+    "Rebuilt"
+  ],
+  "instances": {
+    "BP_PostBridge": {
+      "ratios": [
+        0.066818,
+        0.086633,
+        0.066818,
+        0.066818
+      ],
+      "broken_after_input": [
+        false,
+        false,
+        false
+      ],
+      "deck_instances": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "BP_FrailBridge": {
+      "ratios": [
+        0.916555,
+        1.059766,
+        1.059766,
+        0.916555
+      ],
+      "broken_after_input": [
+        true,
+        true,
+        false
+      ],
+      "deck_instances": [
+        4,
+        0,
+        0,
+        4
+      ]
+    }
+  },
+  "failure_waves": [
+    {
+      "member": 0,
+      "wave": 1,
+      "cause": "Bending",
+      "ratio": 1.059766,
+      "alpha": 0.0
+    },
+    {
+      "member": 3,
+      "wave": 2,
+      "cause": "Bending",
+      "ratio": 3.666219,
+      "alpha": 1.0
+    },
+    {
+      "member": 1,
+      "wave": 3,
+      "cause": "Detached"
+    },
+    {
+      "member": 2,
+      "wave": 3,
+      "cause": "Detached"
+    }
+  ]
+}

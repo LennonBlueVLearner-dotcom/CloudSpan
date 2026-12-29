@@ -1,0 +1,169 @@
+test,pass,actual,expected,tolerance
+restore 3,1,1,1,0
+valid fit,1,1,1,0
+off centre A error cm,1,0,0,1e-06
+off centre B error cm,1,0,0,1e-06
+stretch x,1,1.25,1.25,1e-06
+vertical,1,1,1,0
+vertical error cm,1,2.84217094304e-14,0,1e-06
+axis 0 sign -1,1,1,1,0
+axis 0 sign -1 end A,1,0,0,1e-06
+axis 0 sign -1 end B,1,1.13686837722e-13,0,1e-06
+axis 0 sign -1 stretch,1,1.25,1.25,1e-06
+axis 0 sign -1 thickness,1,1,1,1e-06
+axis 0 sign 1,1,1,1,0
+axis 0 sign 1 end A,1,0,0,1e-06
+axis 0 sign 1 end B,1,1.13686837722e-13,0,1e-06
+axis 0 sign 1 stretch,1,1.25,1.25,1e-06
+axis 0 sign 1 thickness,1,1,1,1e-06
+axis 1 sign -1,1,1,1,0
+axis 1 sign -1 end A,1,0,0,1e-06
+axis 1 sign -1 end B,1,5.68434188608e-14,0,1e-06
+axis 1 sign -1 stretch,1,1.25,1.25,1e-06
+axis 1 sign -1 thickness,1,1,1,1e-06
+axis 1 sign 1,1,1,1,0
+axis 1 sign 1 end A,1,1.42108547152e-14,0,1e-06
+axis 1 sign 1 end B,1,5.68434188608e-14,0,1e-06
+axis 1 sign 1 stretch,1,1.25,1.25,1e-06
+axis 1 sign 1 thickness,1,1,1,1e-06
+axis 2 sign -1,1,1,1,0
+axis 2 sign -1 end A,1,0,0,1e-06
+axis 2 sign -1 end B,1,5.68434188608e-14,0,1e-06
+axis 2 sign -1 stretch,1,1.25,1.25,1e-06
+axis 2 sign -1 thickness,1,1,1,1e-06
+axis 2 sign 1,1,1,1,0
+axis 2 sign 1 end A,1,0,0,1e-06
+axis 2 sign 1 end B,1,2.27373675443e-13,0,1e-06
+axis 2 sign 1 stretch,1,1.25,1.25,1e-06
+axis 2 sign 1 thickness,1,1,1,1e-06
+skew needs uniform mode,1,1,1,0
+diagonal sockets,1,1,1,0
+diagonal sockets A,1,0,0,1e-06
+diagonal sockets B,1,9.61729501551e-13,0,1e-06
+UE read world socket,1,1,1,0
+UE socket world position,1,0,0,1e-06
+UE read part sockets,1,1,1,0
+UE socket local position,1,5.30723580948e-13,0,1e-06
+UE part from vertical mesh,1,1,1,0
+UE fitted socket error,1,5.68434188608e-14,0,1e-06
+UE missing part socket,1,1,1,0
+UE repeated socket,1,1,1,0
+commit,1,1,1,0
+recomputed pose,1,0,0,1e-06
+old preview,1,1,1,0
+duplicate either way,1,1,1,0
+full,1,1,1,0
+atomic invalid restore,1,1,1,0
+release,1,1,1,0
+too long,1,1,1,0
+outward cone,1,1,1,0
+incompatible,1,1,1,0
+disabled,1,1,1,0
+empty clearance,1,1,1,0
+new blocker between preview and commit,1,1,1,0
+ignore preview actor,1,1,1,0
+raw selection switches 240 samples,1,239,239,1e-06
+held selection switches 240 samples,1,0,0,1e-06
+real switch,1,4,4,1e-06
+depth tie,1,8,8,1e-06
+stable id tie,1,4,4,1e-06
+exit radius,1,-1,-1,1e-06
+cycle,1,8,8,1e-06
+invalidated held point,1,8,8,1e-06
+unconfigured solver,1,1,1,0
+build cantilever,1,1,1,0
+cantilever valid and safe,1,1,1,0
+cantilever root force kN,1,10,10,1e-06
+cantilever root moment kNm,1,-40,-40,1e-06
+cantilever deflection cm,1,-4.26666666667,-4.26666666667,1e-06
+cantilever tip rotation,1,0.016,0.016,1e-06
+cantilever ratio,1,0.666666666667,0.666666666667,1e-06
+cantilever root critical,1,0,0,1e-06
+axial shortening cm,1,-0.046,-0.046,1e-06
+compression signed,1,-23,-23,1e-06
+compression limit,1,1,1,0
+tension limit,1,1,1,0
+member load reaction,1,20,20,1e-06
+member load root moment,1,20,20,1e-06
+off node load deflection,1,-0.733333333333,-0.733333333333,1e-06
+reject missing member load,1,1,1,0
+reject alpha,1,1,1,0
+reject missing joint load,1,1,1,0
+load at fixed end does not enter member,1,0,0,1e-06
+fixed end carries full reaction,1,85,85,1e-06
+member end equals free joint,1,40,40,1e-06
+coincident loads superpose before recovery,1,0,0,1e-06
+sweep first unsafe strict greater than one,1,1,1,0
+sweep worst tie first,1,1,1,0
+sweep worst ratio,1,1.33333333333,1.33333333333,1e-06
+sweep first ratio,1,1.06666666667,1.06666666667,1e-06
+sweep member detail,1,1,1,0
+sweep full curve,1,1,1,0
+sweep invalid late input returns no partial result,1,1,1,0
+sweep all safe,1,1,1,0
+sweep empty is not a pass,1,1,1,0
+sweep budget,1,1,1,0
+sweep read only,1,1,1,0
+reject zero rigidity,1,1,1,0
+reject duplicate member,1,1,1,0
+reject duplicate joint,1,1,1,0
+reject missing endpoints,1,1,1,0
+reject coincident endpoints,1,1,1,0
+failed edits atomic,1,1,1,0
+uniform load root,1,7.848,7.848,1e-06
+uniform load tip,1,-0.62784,-0.62784,1e-06
+fixed fixed centre reactions,1,5,5,1e-06
+fixed fixed centre moment,1,5,5,1e-06
+fixed fixed quarter moment,1,5.625,5.625,1e-06
+fixed fixed quarter force,1,8.4375,8.4375,1e-06
+double point moment,1,7.5,7.5,1e-06
+double point shear,1,10,10,1e-06
+balanced supports,1,20,20,1e-06
+128 rotations max force error,1,2.66230929434e-12,0,1e-06
+128 rotations max moment error,1,9.37936500137e-11,0,1e-06
+128 rotations max tip error,1,2.75680997368e-11,0,1e-06
+128 rotations max peak error,1,1.45505829607e-12,0,1e-06
+orthogonal elbow torsion,1,16,16,1e-06
+orthogonal elbow moment,1,32,32,1e-06
+free joint residual,1,1.10134124043e-13,0,1e-06
+remove plus detached island,1,1,1,0
+loads leave with detached pieces,1,1,1,0
+forecast does not mutate,1,1,1,0
+reject stale removal,1,1,1,0
+wave cap atomic,1,1,1,0
+committed removal,1,1,1,0
+forecast agrees with commit,1,1,1,0
+unsupported point load,1,1,1,0
+cascade weakest then detached,1,1,1,0
+pass 1 needs work,1,1,1,0
+pass 1 unsafe bare,1,1,1,0
+pass 1 valid solution,1,1,1,0
+pass 1 within budget,1,1,1,0
+pass 1 registry,1,1,1,0
+pass 1 peak matches replay,1,0.518855389105,0.518855389105,1e-06
+pass 1 bare matches replay,1,1.54281618462,1.54281618462,1e-06
+pass 1 written,1,1,1,0
+pass 2 needs work,1,1,1,0
+pass 2 unsafe bare,1,1,1,0
+pass 2 valid solution,1,1,1,0
+pass 2 within budget,1,1,1,0
+pass 2 registry,1,1,1,0
+pass 2 peak matches replay,1,0.484178915907,0.484178915907,1e-06
+pass 2 bare matches replay,1,3.37738176923,3.37738176923,1e-06
+pass 2 written,1,1,1,0
+pass 3 needs work,1,1,1,0
+pass 3 unsafe bare,1,1,1,0
+pass 3 valid solution,1,1,1,0
+pass 3 within budget,1,1,1,0
+pass 3 registry,1,1,1,0
+pass 3 peak matches replay,1,0.55951833781,0.55951833781,1e-06
+pass 3 bare matches replay,1,5.05332160157,5.05332160157,1e-06
+pass 3 written,1,1,1,0
+pass 4 needs work,1,1,1,0
+pass 4 unsafe bare,1,1,1,0
+pass 4 valid solution,1,1,1,0
+pass 4 within budget,1,1,1,0
+pass 4 registry,1,1,1,0
+pass 4 peak matches replay,1,0.961168173983,0.961168173983,1e-06
+pass 4 bare matches replay,1,6.96553522383,6.96553522383,1e-06
+pass 4 written,1,1,1,0

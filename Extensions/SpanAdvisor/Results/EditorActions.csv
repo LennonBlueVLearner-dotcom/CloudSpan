@@ -1,0 +1,40 @@
+2,check,start auto-tick component,1
+20,check,auto tick completes then stops,1
+31,check,B opens with own supports and five-point shortfall,1
+41,check,ineligible enter ignored,1
+47,check,Tab previews reference supports,1
+51,check,advisor hit target registered,1
+57,check,click confirms proposal,1
+63,check,one undo restores gaps and materials,1
+69,check,one redo restores support set,1
+73,check,advisor hit target registered,1
+84,check,no pass with initial supports,1
+94,check,Esc dismisses without editing,1
+111,check,switch and cancel in-flight work,1
+120,check,advisor hit target registered,1
+337,check,four-way frontier at stage four,1
+337,check,exploring is side-effect free,1
+346,check,left wraps to least peak,1
+354,check,right wraps to lowest cost,1
+356,check,advisor hit target registered,1
+361,check,click another choice,1
+368,check,freeze all materials,1
+370,check,advisor hit target registered,1
+375,check,clear all locks,1
+379,check,advisor hit target registered,1
+386,check,teaching case timber succeeds,1
+389,check,advisor hit target registered,1
+397,check,upgrading bay 5 overloads bay 4,1
+405,check,unsafe advice never applied,1
+412,check,V restores example,1
+414,check,advisor hit target registered,1
+419,check,direct switch to over-capacity steel,1
+422,check,advisor hit target registered,1
+427,check,direct switch back to timber,1
+435,check,A recovers the full set,1
+445,check,minimum cost applied in one edit,1
+453,check,revert all 8 bays and support layout,1
+462,check,restore minimum,1
+471,check,UE space starts actual truck,1
+550,check,forecast agrees with complete truck run,1
+588,check,stale bridge rejects an otherwise valid choice,1
